@@ -1,11 +1,2087 @@
 <!DOCTYPE html>
-<html>
+<html lang="id" class="dark">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ARDEZ AI — Studio Video Animasi 3D</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #020503;
+      --bg-1: #060d09;
+      --neon: #00ff88;
+      --neon-2: #39ff14;
+      --neon-soft: rgba(0, 255, 136, 0.16);
+      --glass-bg: rgba(10, 20, 14, 0.62);
+      --glass-bg-strong: rgba(8, 16, 11, 0.82);
+      --glass-border: rgba(0, 255, 136, 0.22);
+      --glass-border-subtle: rgba(255, 255, 255, 0.08);
+      --text-main: #f1fff7;
+      --text-dim: #9ab8a7;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-0);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(600px circle at 12% 8%, rgba(0, 255, 136, 0.13), transparent 55%),
+        radial-gradient(520px circle at 88% 18%, rgba(57, 255, 20, 0.09), transparent 55%),
+        radial-gradient(700px circle at 50% 95%, rgba(0, 180, 95, 0.12), transparent 60%),
+        linear-gradient(160deg, #020503 0%, #050c08 48%, #020403 100%);
+      background-attachment: fixed;
+    }
+
+    /* Ambient floating orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .bg-orb-1 { width: 260px; height: 260px; background: #00ff88; top: -70px; left: -60px; }
+    .bg-orb-2 { width: 220px; height: 220px; background: #14b866; bottom: 10%; right: -70px; animation-delay: -5s; }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, 18px) scale(1.12); }
+    }
+
+    /* 3D Liquid Glass Panels */
+    .glass {
+      background: linear-gradient(145deg, rgba(16, 32, 22, 0.68) 0%, rgba(6, 13, 9, 0.72) 100%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border-subtle);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 255, 136, 0.08);
+    }
+
+    .glass-neon {
+      background: linear-gradient(145deg, rgba(14, 34, 22, 0.76) 0%, rgba(6, 15, 10, 0.82) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.58),
+        0 0 24px rgba(0, 255, 136, 0.09),
+        inset 0 1px 0 rgba(180, 255, 220, 0.22),
+        inset 0 -1px 0 rgba(0, 255, 136, 0.14);
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, #00ff88 0%, #10d876 55%, #00b960 100%);
+      color: #021209;
+      font-weight: 800;
+      box-shadow:
+        0 6px 24px rgba(0, 255, 136, 0.34),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .btn-neon:hover { filter: brightness(1.08); box-shadow: 0 8px 30px rgba(0, 255, 136, 0.5); }
+    .btn-neon:active { transform: scale(0.97); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+    .btn-glass:hover { background: rgba(0, 255, 136, 0.1); border-color: rgba(0, 255, 136, 0.4); }
+    .btn-glass:active { transform: scale(0.97); }
+
+    .pill-active {
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.26), rgba(0, 180, 95, 0.16));
+      border-color: rgba(0, 255, 136, 0.65) !important;
+      color: #baffde !important;
+      box-shadow: 0 0 16px rgba(0, 255, 136, 0.18);
+    }
+
+    .char-card {
+      transition: transform 0.2s cubic-bezier(.22,1,.36,1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .char-card:hover { transform: translateY(-2px); border-color: rgba(0, 255, 136, 0.42); }
+    .char-card.selected {
+      border-color: var(--neon) !important;
+      box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.45), 0 0 22px rgba(0, 255, 136, 0.22);
+      background: linear-gradient(145deg, rgba(0, 68, 36, 0.52) 0%, rgba(5, 18, 11, 0.85) 100%);
+    }
+
+    .input-glass {
+      background: rgba(2, 8, 5, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .input-glass:focus {
+      border-color: rgba(0, 255, 136, 0.65);
+      box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.14);
+    }
+
+    /* Subtitle preview animations */
+    @keyframes subPop {
+      0% { transform: scale(0.84); opacity: 0.2; }
+      65% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes subBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes subGlow {
+      0%, 100% { text-shadow: 0 0 8px rgba(0,255,136,0.5), 0 2px 4px #000; }
+      50% { text-shadow: 0 0 20px rgba(0,255,136,0.95), 0 2px 4px #000; }
+    }
+    @keyframes subFade {
+      0% { opacity: 0.35; }
+      50% { opacity: 1; }
+      100% { opacity: 0.35; }
+    }
+    .sub-anim-pop { animation: subPop 0.9s ease-in-out infinite alternate; }
+    .sub-anim-bounce { animation: subBounce 1.1s ease-in-out infinite; }
+    .sub-anim-glow { animation: subGlow 1.5s ease-in-out infinite; }
+    .sub-anim-fade { animation: subFade 2.2s ease-in-out infinite; }
+    .sub-stroke {
+      -webkit-text-stroke: 1px rgba(0,0,0,0.85);
+      text-shadow: 0 2px 0 #000, 0 4px 12px rgba(0,0,0,0.85);
+    }
+
+    /* Character idle animations on stage */
+    @keyframes charBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+    @keyframes charTalk {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-4px) scaleY(1.03); }
+    }
+    @keyframes charWalk {
+      0%, 100% { transform: translateX(-8px) rotate(-2deg); }
+      50% { transform: translateX(8px) rotate(2deg); }
+    }
+    @keyframes charDance {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+      50% { transform: translateY(-9px) rotate(4deg) scale(1.04); }
+    }
+    .motion-idle { animation: charBob 2.6s ease-in-out infinite; }
+    .motion-talk { animation: charTalk 0.45s ease-in-out infinite; }
+    .motion-walk { animation: charWalk 1.4s ease-in-out infinite; }
+    .motion-dance { animation: charDance 0.7s ease-in-out infinite; }
+
+    /* View transitions */
+    .view-panel { animation: fadeInUp 0.24s ease; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 255, 136, 0.28); border-radius: 99px; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .neon-text {
+      color: var(--neon);
+      text-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      transition: 0.22s;
+      border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute; content: "";
+      height: 18px; width: 18px; left: 2px; bottom: 2px;
+      background-color: #d6e7dd;
+      transition: 0.22s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background: linear-gradient(135deg, #00ff88, #00b960);
+      border-color: #00ff88;
+      box-shadow: 0 0 14px rgba(0,255,136,0.4);
+    }
+    input:checked + .slider:before {
+      transform: translateX(20px);
+      background-color: #03150b;
+    }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+
+    .stage-bg-sekolah {
+      background:
+        linear-gradient(180deg, #dce5d8 0% 52%, #5a826f 52% 68%, #9a7450 68% 100%);
+    }
+    .stage-bg-rumah {
+      background:
+        linear-gradient(180deg, #cbe6f5 0% 34%, #e5b887 34% 68%, #a67c52 68% 100%);
+    }
+    .stage-bg-warung {
+      background:
+        linear-gradient(180deg, #e0522c 0% 24%, #f4efe6 24% 66%, #454d54 66% 100%);
+    }
+    .stage-bg-kantin {
+      background:
+        linear-gradient(180deg, #f0ead6 0% 45%, #8ecae6 45% 66%, #7f5539 66% 100%);
+    }
+    .stage-bg-cyber {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0,255,136,0.3), transparent 55%),
+        linear-gradient(180deg, #03100b 0%, #072216 55%, #020805 100%);
+    }
+    .stage-bg-hutan {
+      background:
+        radial-gradient(circle at 80% 18%, #ffe169 0%, transparent 18%),
+        linear-gradient(180deg, #56c596 0% 42%, #205072 42% 72%, #329d9c 72% 100%);
+    }
+    .stage-bg-studio {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(0,255,136,0.22), transparent 50%),
+        linear-gradient(160deg, #08120c 0%, #0f1f16 50%, #040a07 100%);
+    }
+    .stage-bg-angkasa {
+      background:
+        radial-gradient(circle at 25% 22%, rgba(0,255,136,0.32), transparent 32%),
+        radial-gradient(circle at 80% 70%, rgba(120,70,255,0.28), transparent 40%),
+        linear-gradient(180deg, #040614 0%, #0c1330 60%, #02030a 100%);
+    }
+  </style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body class="pb-24">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-40 px-3 pt-2.5 pb-2">
+    <div class="max-w-5xl mx-auto glass-neon rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00ff88] to-[#007a3d] flex items-center justify-center shadow-[0_0_20px_rgba(0,255,136,0.45)] flex-shrink-0">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-[#021209]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"></path>
+            <path d="M10 9l5 3-5 3V9z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-base sm:text-lg font-black tracking-tight truncate">ARDEZ <span class="neon-text">AI</span></h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#00ff88]/15 text-[#00ff88] border border-[#00ff88]/30">3D Glass</span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] text-[#9ab8a7] truncate">Dev: <span class="text-[#d6ffea] font-semibold">AMZ RAPZ DINZZ</span></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button id="headerApiStatusBtn" class="btn-glass px-2.5 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1.5">
+          <span id="headerApiDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="headerApiText" class="hidden sm:inline">API Belum Aktif</span>
+          <span class="sm:hidden">API</span>
+        </button>
+        <button id="quickResetBtn" title="Reset Proyek" class="btn-glass p-2 rounded-xl text-[#9ab8a7] hover:text-white">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="relative z-10 max-w-5xl mx-auto px-3 pt-2 space-y-4">
+
+    <!-- ==================== VIEW 1: STUDIO ==================== -->
+    <section id="view-studio" class="view-panel space-y-4">
+      <!-- Quick Steps Bar -->
+      <div class="glass rounded-2xl p-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
+        <span class="px-2.5 py-1 rounded-lg bg-[#00ff88]/15 text-[#00ff88] font-bold whitespace-nowrap">1. Karakter</span>
+        <span class="text-white/25">›</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[#cfe5d8] whitespace-nowrap">2. Ide &amp; Mode</span>
+        <span class="text-white/25">›</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[#cfe5d8] whitespace-nowrap">3. AI Video</span>
+        <span class="text-white/25">›</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[#cfe5d8] whitespace-nowrap">4. Subtitle ON/OFF</span>
+        <span class="text-white/25">›</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[#cfe5d8] whitespace-nowrap">5. Suara &amp; Durasi</span>
+        <span class="text-white/25">›</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[#cfe5d8] whitespace-nowrap">6. Generate</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: Live Interactive Stage Preview -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="glass-neon rounded-3xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse"></span>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#baffde]">Preview Stage 3D</span>
+              </div>
+              <div class="flex items-center gap-1" id="ratioQuickToggle">
+                <button data-ratio="9:16" class="ratio-btn px-2 py-1 rounded-lg text-[10px] font-bold border border-white/15 btn-glass">9:16</button>
+                <button data-ratio="16:9" class="ratio-btn px-2 py-1 rounded-lg text-[10px] font-bold border border-white/15 btn-glass">16:9</button>
+                <button data-ratio="1:1" class="ratio-btn px-2 py-1 rounded-lg text-[10px] font-bold border border-white/15 btn-glass">1:1</button>
+              </div>
+            </div>
+
+            <!-- Stage Frame -->
+            <div class="flex items-center justify-center bg-black/50 rounded-2xl p-2 min-h-[290px]">
+              <div id="stageFrame" class="relative overflow-hidden rounded-2xl border border-[#00ff88]/30 shadow-2xl stage-bg-sekolah transition-all duration-300 flex flex-col justify-between" style="width: 215px; height: 382px;">
+                <!-- Top watermark & scene label -->
+                <div class="relative z-10 flex items-center justify-between px-2.5 pt-2">
+                  <span id="stageBgLabel" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-black/55 text-white border border-white/15">Kelas SMA XI IPS</span>
+                  <span id="stageDurationLabel" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#00ff88]/20 text-[#00ff88] border border-[#00ff88]/40">15s</span>
+                </div>
+
+                <!-- Background Decorative SVG Elements -->
+                <div id="stageDecor" class="absolute inset-0 pointer-events-none"></div>
+
+                <!-- Characters Cast on Stage -->
+                <div id="stageCast" class="relative z-10 flex items-end justify-center gap-1 px-2 flex-1 pb-6"></div>
+
+                <!-- Subtitle Overlay (STRICTLY Respects ON/OFF) -->
+                <div id="stageSubtitleWrap" class="absolute left-0 right-0 z-20 px-2.5 flex flex-col items-center text-center transition-all" style="bottom: 18px;">
+                  <span id="stageSpeakerBadge" class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-black/80 text-white border border-white/25 mb-1 shadow">BAGAS</span>
+                  <div id="stageSubtitleText" class="font-black leading-tight sub-stroke sub-anim-pop px-1" style="color: #ffd83d; font-size: 16px;">MASA HARUS GUA TAMBAHIN SATU-SATU?</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selected Cast Quick Strip -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-[#9ab8a7] font-semibold">Karakter Terpilih (<span id="selectedCountLabel">0</span>)</span>
+                <button id="goToCharTabBtn" class="text-[#00ff88] font-bold hover:underline">+ Pilih Banyak Karakter</button>
+              </div>
+              <div id="selectedCastStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 min-h-[52px]"></div>
+            </div>
+
+            <!-- Big Generate CTA -->
+            <button id="generateVideoBtn" class="w-full btn-neon py-3.5 rounded-2xl text-sm tracking-wide flex items-center justify-center gap-2">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon>
+              </svg>
+              GENERATE VIDEO
+            </button>
+            <p id="generateStatusNote" class="text-[11px] text-center text-[#9ab8a7]">
+              Status AI: <span id="selectedEngineStatusBadge" class="text-amber-300 font-semibold">Belum Terhubung</span> — tanpa API, tidak ada generate palsu.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Creator Controls -->
+        <div class="lg:col-span-7 space-y-3">
+          <!-- Mode & Story Idea -->
+          <div class="glass rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-extrabold flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-[#00ff88]/20 text-[#00ff88] flex items-center justify-center text-xs">1</span>
+                Ide Cerita &amp; Mode Video
+              </h2>
+              <button id="autoIdeaBtn" class="btn-glass px-2.5 py-1 rounded-xl text-[11px] font-semibold text-[#00ff88] flex items-center gap-1">
+                <span>⚡</span> Contoh Cerita
+              </button>
+            </div>
+
+            <!-- Video Mode Pills -->
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="videoModesContainer"></div>
+
+            <!-- Story Textarea -->
+            <textarea id="storyPromptInput" rows="3" class="input-glass w-full rounded-2xl px-3.5 py-2.5 text-sm resize-none" placeholder="Tulis ide cerita kamu... Misal: Di kelas XI IPS, Bagas bingung soal matematika, lalu Fikri membantu diam-diam sebelum pindah sekolah. Atau: Di rumah Keluarga Blok, Arga, Kinan, Oji rebutan jadi tokoh utama!"></textarea>
+
+            <!-- Smart Scene Suggestion & Location -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] font-semibold text-[#9ab8a7] block mb-1">Background Lokasi</label>
+                <select id="bgLocationSelect" class="input-glass w-full rounded-xl px-3 py-2 text-xs font-medium"></select>
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-[#9ab8a7] block mb-1">Mesin AI Video</label>
+                <select id="aiEngineSelect" class="input-glass w-full rounded-xl px-3 py-2 text-xs font-medium"></select>
+              </div>
+            </div>
+
+            <!-- Upload Image Reference -->
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <label class="btn-glass px-3 py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer flex items-center gap-1.5">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-[#00ff88]" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                Upload Foto / Referensi
+                <input id="refImageUpload" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="openChatFromStudioBtn" class="btn-glass px-3 py-1.5 rounded-xl text-[11px] font-semibold text-[#baffde] flex items-center gap-1.5">
+                <span>🤖</span> Buat Cerita Otomatis (Gemini / Claude)
+              </button>
+              <span id="refImageBadge" class="hidden text-[10px] px-2 py-1 rounded-lg bg-[#00ff88]/15 text-[#00ff88] border border-[#00ff88]/30"></span>
+            </div>
+          </div>
+
+          <!-- Subtitle Settings -->
+          <div class="glass rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-[#00ff88]/20 text-[#00ff88] flex items-center justify-center text-xs font-bold">2</span>
+                <div>
+                  <h2 class="text-sm font-extrabold leading-none">Subtitle (ON / OFF Bebas)</h2>
+                  <p class="text-[10px] text-[#9ab8a7] mt-0.5">Subtitle tidak wajib. Kamu bebas mengaktifkan atau mematikan.</p>
+                </div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="subtitleToggle" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div id="subtitleControlsBody" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Bahasa</label>
+                <select id="subLangSelect" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="id">Indonesia</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Warna Teks</label>
+                <div class="flex items-center gap-1.5">
+                  <input type="color" id="subColorInput" value="#ffd83d" class="w-8 h-8 rounded-lg bg-transparent border border-white/20 cursor-pointer" />
+                  <select id="subColorPreset" class="input-glass w-full rounded-xl px-1.5 py-1.5 text-[11px]">
+                    <option value="#ffd83d">Kuning</option>
+                    <option value="#ffffff">Putih</option>
+                    <option value="#00ff88">Neon</option>
+                    <option value="#5ce1e6">Cyan</option>
+                    <option value="#ff6b9d">Pink</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Ukuran (<span id="subSizeVal">16</span>px)</label>
+                <input type="range" id="subSizeRange" min="11" max="24" value="16" class="w-full accent-[#00ff88] mt-1.5" />
+              </div>
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Posisi</label>
+                <select id="subPosSelect" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="bottom">Bawah</option>
+                  <option value="middle">Tengah</option>
+                  <option value="top">Atas</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Animasi Subtitle</label>
+                <select id="subAnimSelect" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="pop">Pop Viral</option>
+                  <option value="bounce">Bounce</option>
+                  <option value="glow">Neon Glow</option>
+                  <option value="fade">Fade Halus</option>
+                  <option value="none">Statis</option>
+                </select>
+              </div>
+              <div class="col-span-2 flex items-end gap-2">
+                <input id="subSampleInput" type="text" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs" value="MASA HARUS GUA TAMBAHIN SATU-SATU?" placeholder="Teks contoh subtitle..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- Voice & Video Settings -->
+          <div class="glass rounded-3xl p-4 space-y-3">
+            <h2 class="text-sm font-extrabold flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-[#00ff88]/20 text-[#00ff88] flex items-center justify-center text-xs font-bold">3</span>
+              Suara &amp; Pengaturan Video
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Suara Karakter (Mirip Video &amp; Preset)</label>
+                <div class="flex gap-1.5">
+                  <select id="voicePresetSelect" class="input-glass w-full rounded-xl px-2.5 py-2 text-xs"></select>
+                  <button id="testVoiceBtn" class="btn-glass px-3 rounded-xl text-xs font-bold text-[#00ff88] whitespace-nowrap" title="Tes Suara TTS">▶ Tes</button>
+                </div>
+              </div>
+              <div class="flex items-end gap-2">
+                <label class="btn-glass w-full px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-center">
+                  🎙 Upload Suara Sendiri
+                  <input id="audioUploadInput" type="file" accept="audio/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+            <p id="uploadedAudioLabel" class="hidden text-[11px] text-[#00ff88]"></p>
+
+            <div class="flex flex-wrap gap-3 text-xs pt-0.5">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="autoDialogueToggle" checked class="accent-[#00ff88] w-4 h-4 rounded" />
+                <span>Dialog Otomatis</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="lipSyncToggle" checked class="accent-[#00ff88] w-4 h-4 rounded" />
+                <span>Sinkronisasi Bibir</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Durasi</label>
+                <select id="durationSelect" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="5s">5 Detik</option>
+                  <option value="10s">10 Detik</option>
+                  <option value="15s" selected>15 Detik</option>
+                  <option value="30s">30 Detik</option>
+                  <option value="60s">60 Detik (Shorts)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Kualitas</label>
+                <select id="qualitySelect" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="720p">HD 720p</option>
+                  <option value="1080p" selected>Full HD 1080p</option>
+                  <option value="4K">Ultra 4K</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Gerakan Karakter</label>
+                <select id="motionSelect" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="talk">Ngobrol Aktif</option>
+                  <option value="idle">Santai (Idle)</option>
+                  <option value="walk">Berjalan</option>
+                  <option value="dance">Joget Lucu</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Ekspresi</label>
+                <select id="expressionSelect" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="auto">Otomatis</option>
+                  <option value="marah">Tegas / Marah</option>
+                  <option value="senang">Senang / Kocak</option>
+                  <option value="sedih">Sedih / Haru</option>
+                  <option value="kaget">Kaget</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Efek Visual</label>
+                <select id="vfxSelect" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="none">Clean 3D</option>
+                  <option value="glow">Neon Glow</option>
+                  <option value="cinematic">Cinematic DOF</option>
+                  <option value="comic">Komik Pop</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Musik Latar</label>
+                <select id="bgmSelect" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs">
+                  <option value="comedy">Komedi Lucu</option>
+                  <option value="drama">Drama Haru Sekolah</option>
+                  <option value="family">Santai Keluarga</option>
+                  <option value="phonk">Viral Phonk</option>
+                  <option value="none">Tanpa Musik</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="text-[10px] text-[#9ab8a7] font-semibold block mb-1">Transisi Video</label>
+              <select id="transitionSelect" class="input-glass w-full rounded-xl px-2.5 py-1.5 text-xs">
+                <option value="cut">Fast Cut (Viral TikTok)</option>
+                <option value="zoom">Zoom Punch</option>
+                <option value="fade">Smooth Fade</option>
+                <option value="whip">Whip Pan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: KARAKTER ==================== -->
+    <section id="view-characters" class="view-panel hidden space-y-3">
+      <div class="glass-neon rounded-3xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-black">Pilih Karakter <span class="neon-text">3D Blok &amp; Viral</span></h2>
+            <p class="text-[11px] text-[#9ab8a7]">Tap karakter untuk memilih (1, 2, 3...). Klik ikon pensil untuk <b>ubah nama</b> &amp; deskripsi.</p>
+          </div>
+          <label class="btn-neon px-3 py-2 rounded-xl text-xs cursor-pointer flex items-center gap-1.5">
+            <span>+ Upload Karakter</span>
+            <input id="customCharUpload" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="charSearchInput" type="text" class="input-glass flex-1 rounded-xl px-3.5 py-2 text-xs" placeholder="Cari karakter (misal: Bagas, berandalan, Fikri, Arga, Bu Guru, dinosaurus)..." />
+          <button id="clearSelectedCharsBtn" class="btn-glass px-3 py-2 rounded-xl text-xs font-semibold text-rose-300">Reset Pilihan</button>
+        </div>
+
+        <!-- Category Chips -->
+        <div id="charCategoryChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Character Grid -->
+      <div id="characterGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: AI CHAT ==================== -->
+    <section id="view-chat" class="view-panel hidden space-y-3">
+      <div class="glass-neon rounded-3xl overflow-hidden flex flex-col" style="height: calc(100vh - 185px); min-height: 460px;">
+        <div class="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 bg-black/30">
+          <div>
+            <h2 class="text-sm font-black flex items-center gap-2">AI Story Director <span id="chatProviderBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Belum Terhubung</span></h2>
+            <p class="text-[10px] text-[#9ab8a7]">Buat cerita, dialog otomatis, &amp; prompt video menggunakan Gemini, Claude, atau OpenAI.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="chatProviderSelect" class="input-glass rounded-xl px-2.5 py-1.5 text-[11px] font-semibold">
+              <option value="gemini">Google Gemini</option>
+              <option value="claude">Anthropic Claude</option>
+              <option value="openai">OpenAI ChatGPT</option>
+              <option value="openrouter">OpenRouter</option>
+            </select>
+            <button id="goApiFromChatBtn" class="btn-glass px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-[#00ff88]">Atur API</button>
+          </div>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="px-3 py-2 flex gap-1.5 overflow-x-auto no-scrollbar border-b border-white/5">
+          <button data-quick-chat="Buatkan cerita drama sekolah 3D ala Badut Kelas dengan Bagas, Fikri, Fajar, dan Bu Guru lengkap dengan dialog singkat & prompt video 9:16." class="quick-chat-btn btn-glass px-2.5 py-1 rounded-lg text-[10px] whitespace-nowrap">🏫 Drama Sekolah 3D</button>
+          <button data-quick-chat="Buatkan naskah komedi keluarga blok di rumah dengan Arga, Kinan, Oji, Bu Endang, dan Pak Wawan tentang rebutan WiFi." class="quick-chat-btn btn-glass px-2.5 py-1 rounded-lg text-[10px] whitespace-nowrap">🏠 Komedi Keluarga Blok</button>
+          <button data-quick-chat="Buatkan dialog viral TikTok 15 detik antara dinosaurus lucu dan robot di sekolah, lengkap dengan hook awal." class="quick-chat-btn btn-glass px-2.5 py-1 rounded-lg text-[10px] whitespace-nowrap">🦖 Dino vs Robot Viral</button>
+          <button data-quick-chat="Ubah ide cerita saya saat ini di Studio menjadi prompt sinematik siap pakai untuk Google Veo / Kling AI." class="quick-chat-btn btn-glass px-2.5 py-1 rounded-lg text-[10px] whitespace-nowrap">🎬 Optimasi Prompt Video</button>
+        </div>
+
+        <!-- Messages -->
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3"></div>
+
+        <!-- Composer -->
+        <div class="p-3 border-t border-white/10 bg-black/35 flex items-end gap-2">
+          <textarea id="chatInput" rows="2" class="input-glass flex-1 rounded-2xl px-3.5 py-2 text-xs sm:text-sm resize-none" placeholder="Minta ide cerita, dialog karakter, atau prompt video otomatis..."></textarea>
+          <button id="chatSendBtn" class="btn-neon px-4 py-3 rounded-2xl text-xs font-black flex-shrink-0">Kirim</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: GALERI ==================== -->
+    <section id="view-gallery" class="view-panel hidden space-y-3">
+      <div class="glass-neon rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-black">Galeri &amp; Riwayat Proyek</h2>
+          <p class="text-[11px] text-[#9ab8a7]">Preview, simpan, download blueprint JSON/TXT, hapus, atau upload foto dari galeri HP.</p>
+        </div>
+        <div class="flex gap-2">
+          <label class="btn-neon px-3 py-2 rounded-xl text-xs cursor-pointer">+ Upload Foto HP<input id="galleryPhotoUpload" type="file" accept="image/*,video/*" class="hidden" /></label>
+        </div>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: API MANAGER ==================== -->
+    <section id="view-api" class="view-panel hidden space-y-3">
+      <div class="glass-neon rounded-3xl p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-black">API Manager <span class="neon-text">Resmi</span></h2>
+            <p class="text-[11px] text-[#9ab8a7]">Semua API Key disimpan lokal di perangkat kamu (<code>localStorage</code>). Tidak ada backend perantara atau generate palsu.</p>
+          </div>
+          <span id="apiConnectedSummary" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#00ff88]/15 text-[#00ff88] border border-[#00ff88]/30">0 Terhubung</span>
+        </div>
+        <div class="text-[11px] text-amber-200/90 bg-amber-500/10 border border-amber-400/25 rounded-xl px-3 py-2">
+          Catatan: Jika API Key belum dipasang, mesin akan tampil <b>Belum Terhubung</b>. Beberapa API video komersial membatasi panggilan langsung dari browser sehingga mungkin memerlukan proxy resmi atau Web2App native wrapper.
+        </div>
+      </div>
+
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#9ab8a7] px-1">Mesin AI Chat / Otomatis Cerita</h3>
+      <div id="llmApiList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+      <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#9ab8a7] px-1 pt-2">Mesin AI Video</h3>
+      <div id="videoApiList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Android Navigation Dock -->
+  <nav class="bottom-dock fixed bottom-0 left-0 right-0 z-50 px-3 pt-1.5">
+    <div class="max-w-lg mx-auto glass-neon rounded-2xl px-1.5 py-1.5 grid grid-cols-5 gap-1">
+      <button data-tab="studio" class="nav-tab pill-active flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold gap-0.5 transition">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Studio
+      </button>
+      <button data-tab="characters" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-[#9ab8a7] gap-0.5 transition">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>
+        Karakter
+      </button>
+      <button data-tab="chat" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-[#9ab8a7] gap-0.5 transition">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        AI Chat
+      </button>
+      <button data-tab="gallery" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-[#9ab8a7] gap-0.5 transition">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Galeri
+      </button>
+      <button data-tab="api" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-[#9ab8a7] gap-0.5 transition">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        API
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal Container -->
+  <div id="modalOverlay" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div id="modalCard" class="glass-neon w-full max-w-md rounded-3xl p-5 space-y-4"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2 rounded-2xl glass-neon text-xs font-bold text-[#d6ffea] shadow-2xl"></div>
+
+  <script>
+    /* ================================================================
+       ARDEZ AI — DEVELOPER: AMZ RAPZ DINZZ
+       Self-contained Chrome Android / Web2App Ready Application
+    ================================================================ */
+
+    const STORAGE_KEY = 'ardez_ai_state_v2';
+
+    const CATEGORIES = [
+      'Semua',
+      'Sekolah 3D',
+      'Keluarga Blok',
+      'Ala Kacaurus',
+      'Dinosaurus Lucu',
+      'Kartun 3D',
+      'Hewan Berbicara',
+      'Monster Lucu',
+      'Robot',
+      'Anime',
+      'Manusia Animasi',
+      'Absurd & Unik',
+      'Original',
+      'Kustom'
+    ];
+
+    const VIDEO_MODES = [
+      'Text to Video', 'Image to Video', 'Character to Video', 'Story to Video',
+      'AI Animation', 'AI Cartoon 3D', 'AI Cinematic', 'AI Comedy',
+      'AI Storytelling', 'Video TikTok', 'YouTube Shorts'
+    ];
+
+    const LOCATIONS = [
+      { id: 'sekolah', name: 'Kelas SMA XI IPS (3D)', css: 'stage-bg-sekolah', keywords: ['sekolah','kelas','ujian','matematika','guru','murid','sma'] },
+      { id: 'rumah', name: 'Rumah Keluarga Blok', css: 'stage-bg-rumah', keywords: ['rumah','keluarga','mamah','abah','adik','kakak','dapur','ruang tamu'] },
+      { id: 'warung', name: 'Toko / Warung Sembako', css: 'stage-bg-warung', keywords: ['warung','toko','belanja','sembako','lim'] },
+      { id: 'kantin', name: 'Kantin Sekolah', css: 'stage-bg-kantin', keywords: ['kantin','makan','bakso','jajan'] },
+      { id: 'cyber', name: 'Kota Cyberpunk Neon', css: 'stage-bg-cyber', keywords: ['cyber','kota','neon','futuristik','robot','malam'] },
+      { id: 'hutan', name: 'Hutan Kartun Cerah', css: 'stage-bg-hutan', keywords: ['hutan','alam','dino','hewan','gunung'] },
+      { id: 'studio', name: 'Studio ARDEZ Liquid Glass', css: 'stage-bg-studio', keywords: ['studio','podcast','musik'] },
+      { id: 'angkasa', name: 'Luar Angkasa', css: 'stage-bg-angkasa', keywords: ['angkasa','planet','alien','roket'] }
+    ];
+
+    const AI_VIDEO_ENGINES = [
+      { id: 'veo', name: 'Google Veo', endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/veo-2.0-generate-001:predictLongRunning', docs: 'Gemini / Vertex AI Veo official endpoint' },
+      { id: 'kling', name: 'Kling AI', endpoint: 'https://api.klingai.com/v1/videos/text2video', docs: 'Kling AI Open Platform API' },
+      { id: 'runway', name: 'Runway AI', endpoint: 'https://api.dev.runwayml.com/v1/image_to_video', docs: 'Runway Gen-3/Gen-4 API' },
+      { id: 'hailuo', name: 'Hailuo AI (MiniMax)', endpoint: 'https://api.minimaxi.chat/v1/video_generation', docs: 'MiniMax Hailuo Video API' },
+      { id: 'pika', name: 'Pika AI', endpoint: 'https://api.pika.art/v1/generate', docs: 'Pika official partner API' },
+      { id: 'luma', name: 'Luma AI (Dream Machine)', endpoint: 'https://api.lumalabs.ai/dream-machine/v1/generations', docs: 'Luma Labs Dream Machine API' },
+      { id: 'wan', name: 'Wan AI (Alibaba)', endpoint: 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis', docs: 'DashScope Wan2.x API' },
+      { id: 'seedance', name: 'Seedance (ByteDance)', endpoint: 'https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks', docs: 'Volcengine Seedance Video API' },
+      { id: 'sora', name: 'OpenAI Sora', endpoint: 'https://api.openai.com/v1/videos/generations', docs: 'OpenAI Sora API' },
+      { id: 'custom_vid', name: 'AI Video Lainnya (Kustom)', endpoint: '', docs: 'Masukkan endpoint API resmi pilihanmu' }
+    ];
+
+    const AI_LLM_ENGINES = [
+      { id: 'gemini', name: 'Google Gemini', endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', docs: 'Mendukung panggilan langsung dari browser' },
+      { id: 'claude', name: 'Anthropic Claude', endpoint: 'https://api.anthropic.com/v1/messages', docs: 'Claude API (memerlukan header/proxy jika CORS dibatasi)' },
+      { id: 'openai', name: 'OpenAI ChatGPT', endpoint: 'https://api.openai.com/v1/chat/completions', docs: 'OpenAI Chat Completions API' },
+      { id: 'openrouter', name: 'OpenRouter (Multi-Model)', endpoint: 'https://openrouter.ai/api/v1/chat/completions', docs: 'Akses Gemini, Claude, GPT, Llama dalam satu API' }
+    ];
+
+    const VOICE_PRESETS = [
+      { id: 'bagas', name: 'Bagas — Berandalan Tegas (Video Sekolah)', lang: 'id-ID', pitch: 0.78, rate: 1.05, sample: 'Apaan sih lu, masa soal ginian aja nggak bisa?' },
+      { id: 'fikri', name: 'Fikri — Lembut Pendiam (Video Sekolah)', lang: 'id-ID', pitch: 0.96, rate: 0.92, sample: 'Naiknya tiga-tiga. Jadi jawabannya lima dua.' },
+      { id: 'fajar', name: 'Fajar — Kutu Buku Cepat (Video Sekolah)', lang: 'id-ID', pitch: 1.08, rate: 1.18, sample: 'Olimpiade tinggal tiga hari lagi, terus gimana dong?' },
+      { id: 'buguru', name: 'Bu Guru — Ibu Ramah (Video Sekolah)', lang: 'id-ID', pitch: 1.18, rate: 0.96, sample: 'Loh, emang dia nggak bilang ke kalian kalau sudah pindah sekolah?' },
+      { id: 'arga', name: 'Arga — Kakak Energik (Keluarga Blok)', lang: 'id-ID', pitch: 0.94, rate: 1.12, sample: 'Halo! Gue Arga, tokoh utama di akun ini!' },
+      { id: 'kinan', name: 'Kinan — Remaja Cerdas (Keluarga Blok)', lang: 'id-ID', pitch: 1.28, rate: 1.05, sample: 'Kata siapa? Gue yang paling pinter di rumah ini!' },
+      { id: 'oji', name: 'Oji — Bocah Kocak (Keluarga Blok)', lang: 'id-ID', pitch: 1.55, rate: 1.15, sample: 'Aku Oji! Aku yang paling lucu di rumah ini!' },
+      { id: 'endang', name: 'Bu Endang — Ibu Tegas Lucu (Keluarga Blok)', lang: 'id-ID', pitch: 1.12, rate: 0.94, sample: 'Yang masak tiap hari siapa? Berarti tokoh utamanya mamah!' },
+      { id: 'wawan', name: 'Pak Wawan — Bapak Berat (Keluarga Blok)', lang: 'id-ID', pitch: 0.62, rate: 0.88, sample: 'Rumah ini punya siapa? Abah ikut voting juga.' },
+      { id: 'male', name: 'Laki-laki Dewasa Normal', lang: 'id-ID', pitch: 0.85, rate: 1.0, sample: 'Halo semuanya, selamat datang di cerita ARDEZ AI.' },
+      { id: 'female', name: 'Perempuan Ceria', lang: 'id-ID', pitch: 1.25, rate: 1.05, sample: 'Wah seru banget ide cerita kamu hari ini!' },
+      { id: 'cartoon', name: 'Kartun Lucu / Chibi', lang: 'id-ID', pitch: 1.72, rate: 1.22, sample: 'Hore! Ayo kita mulai petualangan hari ini!' },
+      { id: 'monster', name: 'Monster / Robot Berat', lang: 'id-ID', pitch: 0.45, rate: 0.8, sample: 'Sistem ARDEZ AI aktif. Siap membuat animasi viral.' }
+    ];
+
+    /* ------------------------------------------------------------
+       Procedural 3D-Shaded Blocky / Stylized Character Thumbnails
+    ------------------------------------------------------------ */
+    function renderCharSvg(c) {
+      if (c.customImg) {
+        return `<img src="${c.customImg}" alt="${escapeHtml(c.name)}" class="w-full h-full object-cover rounded-xl" />`;
+      }
+      const p = c.style || {};
+      const skin = p.skin || '#d9a47e';
+      const skinShade = shadeHex(skin, -22);
+      const hair = p.hair || '#1c1917';
+      const shirt = p.shirt || '#f4f4f5';
+      const shirt2 = p.shirt2 || shadeHex(shirt, -18);
+      const pants = p.pants || '#6b7280';
+      const bg = p.bg || 'linear-gradient(155deg,#12241a,#07110c)';
+      const badge = c.cat === 'Sekolah 3D' ? 'SMA' : (c.cat === 'Keluarga Blok' ? 'BLOK' : '');
+
+      // Specialized species / shapes
+      if (p.kind === 'dino') {
+        return `
+        <svg viewBox="0 0 120 120" class="w-full h-full rounded-xl">
+          <defs>
+            <linearGradient id="g_${c.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${shirt}"/><stop offset="100%" stop-color="${shirt2}"/></linearGradient>
+            <radialGradient id="b_${c.id}" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="${hair}" stop-opacity="0.35"/><stop offset="100%" stop-color="#06120c"/></radialGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#b_${c.id})"/>
+          <ellipse cx="60" cy="108" rx="34" ry="8" fill="#000" opacity="0.35"/>
+          <path d="M36 96 L84 96 L92 114 L28 114 Z" fill="url(#g_${c.id})"/>
+          <rect x="34" y="28" width="54" height="48" rx="18" fill="url(#g_${c.id})" stroke="#00000033" stroke-width="2"/>
+          <rect x="30" y="54" width="60" height="26" rx="12" fill="${skin}"/>
+          <path d="M40 24 L48 14 L56 24 L64 14 L72 24 L80 18 L82 28 Z" fill="${hair}"/>
+          <circle cx="48" cy="46" r="5" fill="#111"/><circle cx="72" cy="46" r="5" fill="#111"/>
+          <circle cx="49.5" cy="44.5" r="1.8" fill="#fff"/><circle cx="73.5" cy="44.5" r="1.8" fill="#fff"/>
+          <rect x="46" y="64" width="8" height="7" rx="2" fill="#fff"/><rect x="66" y="64" width="8" height="7" rx="2" fill="#fff"/>
+          <path d="M42 63 Q60 72 78 63" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      if (p.kind === 'robot') {
+        return `
+        <svg viewBox="0 0 120 120" class="w-full h-full rounded-xl">
+          <defs>
+            <linearGradient id="rm_${c.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${shirt}"/><stop offset="100%" stop-color="${shirt2}"/></linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="#07150e"/>
+          <circle cx="60" cy="46" r="42" fill="${hair}" opacity="0.22"/>
+          <line x1="60" y1="14" x2="60" y2="28" stroke="${hair}" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="60" cy="12" r="5" fill="${hair}"/>
+          <rect x="26" y="28" width="68" height="50" rx="14" fill="url(#rm_${c.id})" stroke="${hair}" stroke-width="2.5"/>
+          <rect x="34" y="38" width="52" height="28" rx="8" fill="#041009"/>
+          <rect x="42" y="47" width="12" height="10" rx="3" fill="${hair}"/>
+          <rect x="66" y="47" width="12" height="10" rx="3" fill="${hair}"/>
+          <rect x="34" y="84" width="52" height="28" rx="8" fill="url(#rm_${c.id})" stroke="rgba(255,255,255,0.2)"/>
+          <circle cx="60" cy="98" r="6" fill="${hair}"/>
+        </svg>`;
+      }
+
+      if (p.kind === 'animal') {
+        return `
+        <svg viewBox="0 0 120 120" class="w-full h-full rounded-xl">
+          <rect width="120" height="120" fill="${p.bgColor || '#13221a'}"/>
+          <ellipse cx="60" cy="108" rx="32" ry="7" fill="#000" opacity="0.35"/>
+          <rect x="34" y="78" width="52" height="32" rx="12" fill="${shirt}"/>
+          ${p.ears === 'cat' ? `<polygon points="30,44 38,16 54,36" fill="${skin}"/><polygon points="90,44 82,16 66,36" fill="${skin}"/>` : `<circle cx="34" cy="34" r="11" fill="${skin}"/><circle cx="86" cy="34" r="11" fill="${skin}"/>`}
+          <rect x="28" y="30" width="64" height="52" rx="22" fill="${skin}" stroke="#00000028" stroke-width="2"/>
+          <ellipse cx="60" cy="64" rx="16" ry="11" fill="#fff5e6"/>
+          <circle cx="46" cy="50" r="5" fill="#18181b"/><circle cx="74" cy="50" r="5" fill="#18181b"/>
+          <circle cx="47.5" cy="48.5" r="1.8" fill="#fff"/><circle cx="75.5" cy="48.5" r="1.8" fill="#fff"/>
+          <ellipse cx="60" cy="60" rx="5" ry="3.5" fill="${hair}"/>
+          <path d="M53 66 Q60 72 67 66" stroke="#18181b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      if (p.kind === 'monster') {
+        return `
+        <svg viewBox="0 0 120 120" class="w-full h-full rounded-xl">
+          <rect width="120" height="120" fill="#091a12"/>
+          <circle cx="60" cy="60" r="46" fill="${skin}" opacity="0.16"/>
+          <path d="M24 62 Q24 22 60 22 Q96 22 96 62 L92 108 L28 108 Z" fill="${skin}"/>
+          <polygon points="32,26 42,10 50,24" fill="#fef08a"/>
+          <polygon points="88,26 78,10 70,24" fill="#fef08a"/>
+          <circle cx="60" cy="52" r="16" fill="#fff"/>
+          <circle cx="60" cy="52" r="8" fill="#020617"/>
+          <circle cx="63" cy="49" r="3" fill="${hair}"/>
+          <path d="M36 78 Q60 94 84 78" fill="#05130c"/>
+          <polygon points="46,80 50,88 54,81" fill="#fff"/>
+          <polygon points="66,81 70,88 74,80" fill="#fff"/>
+        </svg>`;
+      }
+
+      if (p.kind === 'absurd') {
+        return `
+        <svg viewBox="0 0 120 120" class="w-full h-full rounded-xl">
+          <rect width="120" height="120" fill="${p.bgColor || '#1a1506'}"/>
+          <rect x="24" y="28" width="72" height="54" rx="12" fill="${shirt}" stroke="${hair}" stroke-width="3"/>
+          <rect x="31" y="35" width="58" height="40" rx="6" fill="#04150c"/>
+          <text x="60" y="61" text-anchor="middle" fill="${hair}" font-size="16" font-weight="900" font-family="Inter">${p.symbol || 'XD'}</text>
+          <rect x="40" y="84" width="40" height="24" rx="6" fill="${pants}"/>
+          <line x1="48" y1="28" x2="38" y2="12" stroke="#ccc" stroke-width="3"/><line x1="72" y1="28" x2="82" y2="12" stroke="#ccc" stroke-width="3"/>
+        </svg>`;
+      }
+
+      // Default: 3D Blocky Toy Style (Matching BOTH uploaded videos!)
+      return `
+      <svg viewBox="0 0 120 120" class="w-full h-full rounded-xl">
+        <defs>
+          <linearGradient id="bg_${c.id}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${p.bgTop || '#173022'}"/>
+            <stop offset="100%" stop-color="${p.bgBot || '#07110c'}"/>
+          </linearGradient>
+          <linearGradient id="sk_${c.id}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${shadeHex(skin, 10)}"/>
+            <stop offset="100%" stop-color="${skinShade}"/>
+          </linearGradient>
+          <linearGradient id="sh_${c.id}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${shirt}"/>
+            <stop offset="100%" stop-color="${shirt2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" fill="url(#bg_${c.id})"/>
+        <!-- Subtle floor shadow -->
+        <ellipse cx="60" cy="112" rx="34" ry="6" fill="#000" opacity="0.4"/>
+        <!-- Shoulders / Shirt (Blocky 3D) -->
+        <rect x="24" y="80" width="72" height="36" rx="10" fill="url(#sh_${c.id})" stroke="rgba(0,0,0,0.22)" stroke-width="1.5"/>
+        <!-- Arms -->
+        <rect x="14" y="82" width="14" height="28" rx="6" fill="${shirt2}"/>
+        <rect x="92" y="82" width="14" height="28" rx="6" fill="${shirt2}"/>
+        ${p.stripe ? `<rect x="24" y="92" width="72" height="6" fill="${p.stripe}"/><rect x="24" y="104" width="72" height="6" fill="${p.stripe}"/>` : ''}
+        ${p.lightning ? `<polygon points="61,88 54,100 60,100 58,110 66,97 60,97" fill="#ffd83d"/>` : ''}
+        ${p.flower ? `<circle cx="60" cy="96" r="5" fill="#fff"/><circle cx="60" cy="96" r="2.2" fill="#ffd83d"/>` : ''}
+        ${p.smaPocket ? `<rect x="68" y="89" width="11" height="11" rx="2" fill="#facc15" opacity="0.9"/><rect x="33" y="92" width="16" height="4" rx="1" fill="#1f2937"/>` : ''}
+        ${p.hijab ? `<path d="M22 46 Q22 14 60 14 Q98 14 98 46 L102 96 Q60 112 18 96 Z" fill="${hair}"/>` : ''}
+        <!-- Blocky 3D Head -->
+        <rect x="30" y="24" width="60" height="58" rx="${c.cat === 'Keluarga Blok' ? '13' : '11'}" fill="url(#sk_${c.id})" stroke="rgba(0,0,0,0.2)" stroke-width="1.5"/>
+        <!-- Hair / Pigtails -->
+        ${!p.hijab ? renderHair(p.hairStyle || 'spiky', hair) : ''}
+        <!-- Blush -->
+        <ellipse cx="40" cy="63" rx="5" ry="2.8" fill="#ef4444" opacity="0.28"/>
+        <ellipse cx="80" cy="63" rx="5" ry="2.8" fill="#ef4444" opacity="0.28"/>
+        <!-- Brows -->
+        ${p.angry ? `<line x1="39" y1="44" x2="52" y2="48" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round"/><line x1="81" y1="44" x2="68" y2="48" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round"/>`
+          : `<line x1="40" y1="45" x2="51" y2="44" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/><line x1="69" y1="44" x2="80" y2="45" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>`}
+        <!-- Eyes -->
+        <rect x="42" y="51" width="9" height="9" rx="2.5" fill="#18181b"/>
+        <rect x="69" y="51" width="9" height="9" rx="2.5" fill="#18181b"/>
+        <circle cx="45" cy="53.5" r="2" fill="#fff"/>
+        <circle cx="72" cy="53.5" r="2" fill="#fff"/>
+        <!-- Glasses -->
+        ${p.glasses ? `<rect x="37" y="48" width="19" height="14" rx="3" fill="none" stroke="#111" stroke-width="2.6"/><rect x="64" y="48" width="19" height="14" rx="3" fill="none" stroke="#111" stroke-width="2.6"/><line x1="56" y1="54" x2="64" y2="54" stroke="#111" stroke-width="2.4"/>` : ''}
+        <!-- Scar / Band-aid / Goatee / Mole -->
+        ${p.scar ? `<line x1="74" y1="62" x2="82" y2="66" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round"/>` : ''}
+        ${p.bandaid ? `<rect x="44" y="61" width="13" height="5" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="0.8" transform="rotate(-8 50 63)"/>` : ''}
+        ${p.noseBandaid ? `<rect x="52" y="59" width="16" height="5.5" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="0.8"/>` : ''}
+        ${p.goatee ? `<path d="M46 66 Q60 61 74 66 L70 79 Q60 83 50 79 Z" fill="#52525b"/>` : ''}
+        ${p.mustache ? `<rect x="49" y="65" width="22" height="5" rx="2.5" fill="#1c1917"/>` : ''}
+        ${p.mole ? `<circle cx="70" cy="69" r="1.8" fill="#1c1917"/>` : ''}
+        <!-- Mouth -->
+        ${p.angry ? `<line x1="53" y1="71" x2="67" y2="71" stroke="#3f1d14" stroke-width="2.6" stroke-linecap="round"/>`
+          : `<path d="M52 69 Q60 75 68 69" stroke="#3f1d14" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}
+        <!-- Small Top Tag -->
+        ${badge ? `<rect x="8" y="8" width="32" height="14" rx="5" fill="rgba(0,0,0,0.65)" stroke="rgba(0,255,136,0.4)"/><text x="24" y="18" text-anchor="middle" fill="#00ff88" font-size="8" font-weight="800" font-family="Inter">${badge}</text>` : ''}
+      </svg>`;
+    }
+
+    function renderHair(style, color) {
+      if (style === 'spiky') {
+        return `<path d="M28 40 L28 24 L36 16 L46 22 L56 14 L66 22 L76 14 L86 22 L92 26 L92 40 L84 36 L36 36 Z" fill="${color}"/>`;
+      }
+      if (style === 'wavy') {
+        return `<path d="M27 42 Q26 16 46 18 Q60 10 74 18 Q94 16 93 42 L86 38 Q60 30 34 38 Z" fill="${color}"/>`;
+      }
+      if (style === 'pigtails') {
+        return `<circle cx="22" cy="40" r="10" fill="${color}"/><circle cx="98" cy="40" r="10" fill="${color}"/><path d="M28 38 Q28 16 60 16 Q92 16 92 38 L86 34 Q60 28 34 34 Z" fill="${color}"/>`;
+      }
+      if (style === 'bun') {
+        return `<circle cx="60" cy="14" r="11" fill="${color}"/><path d="M28 40 Q28 18 60 18 Q92 18 92 40 L86 34 Q60 28 34 34 Z" fill="${color}"/>`;
+      }
+      if (style === 'cap') {
+        return `<rect x="24" y="18" width="72" height="18" rx="6" fill="#1e293b"/><rect x="20" y="31" width="80" height="6" rx="3" fill="#0f172a"/>`;
+      }
+      if (style === 'headband') {
+        return `<path d="M28 40 L28 20 L92 20 L92 40 Z" fill="${color}"/><rect x="29" y="31" width="62" height="6" rx="2" fill="#00ff88"/>`;
+      }
+      if (style === 'blondeStreak') {
+        return `<path d="M28 40 L28 22 L40 14 L54 20 L66 13 L82 19 L92 25 L92 40 Z" fill="${color}"/><path d="M46 18 L55 34 L48 34 L41 19 Z" fill="#facc15"/>`;
+      }
+      return `<rect x="28" y="18" width="64" height="22" rx="8" fill="${color}"/>`;
+    }
+
+    function shadeHex(hex, percent) {
+      try {
+        let num = parseInt(hex.replace('#',''), 16);
+        let r = Math.min(255, Math.max(0, (num >> 16) + percent));
+        let g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + percent));
+        let b = Math.min(255, Math.max(0, (num & 0x0000FF) + percent));
+        return '#' + (0x1000000 + r*0x10000 + g*0x100 + b).toString(16).slice(1);
+      } catch(e) { return hex; }
+    }
+
+    /* ------------------------------------------------------------
+       Default Characters Library (12 Sekolah 3D + 6 Keluarga Blok + Others)
+    ------------------------------------------------------------ */
+    const DEFAULT_CHARACTERS = [
+      // === SEKOLAH 3D (12 Karakter Berbeda, mirip video 1) ===
+      { id: 's1', name: 'Bagas', cat: 'Sekolah 3D', desc: 'Berandalan kelas XI IPS, luka kecil di pipi, tegas tapi setia kawan.', voice: 'bagas', style: { skin: '#d89f76', hair: '#18181b', hairStyle: 'spiky', shirt: '#f8fafc', shirt2: '#cbd5e1', smaPocket: true, scar: true, angry: true, bgTop: '#2a3629', bgBot: '#0a120d' } },
+      { id: 's2', name: 'Fikri', cat: 'Sekolah 3D', desc: 'Siswa pendiam & "badut kelas" yang sebenarnya jago matematika.', voice: 'fikri', style: { skin: '#cfa07b', hair: '#27272a', hairStyle: 'wavy', shirt: '#f8fafc', shirt2: '#cbd5e1', smaPocket: true, bandaid: true, bgTop: '#1f3328', bgBot: '#08100c' } },
+      { id: 's3', name: 'Fajar', cat: 'Sekolah 3D', desc: 'Kutu buku berkacamata, panikan kalau ada olimpiade.', voice: 'fajar', style: { skin: '#e0b08a', hair: '#1c1917', hairStyle: 'neat', shirt: '#f8fafc', shirt2: '#cbd5e1', smaPocket: true, glasses: true, bgTop: '#1e303a', bgBot: '#070e12' } },
+      { id: 's4', name: 'Martin', cat: 'Sekolah 3D', desc: 'Sahabat kocak yang gampang ketawa & bikin suasana cair.', voice: 'male', style: { skin: '#d6a27b', hair: '#292524', hairStyle: 'wavy', shirt: '#f8fafc', shirt2: '#cbd5e1', smaPocket: true, bgTop: '#2b2b1d', bgBot: '#0d0d08' } },
+      { id: 's5', name: 'Bu Guru', cat: 'Sekolah 3D', desc: 'Guru Matematika berhijab merah marun, tegas namun peduli murid.', voice: 'buguru', style: { skin: '#e4b898', hair: '#9f2a3b', hijab: true, shirt: '#d6c3a5', shirt2: '#a89476', bgTop: '#331c20', bgBot: '#10080a' } },
+      { id: 's6', name: 'Raka', cat: 'Sekolah 3D', desc: 'Berandalan blok belakang dengan rambut highlight kuning.', voice: 'bagas', style: { skin: '#c98e68', hair: '#18181b', hairStyle: 'blondeStreak', shirt: '#e2e8f0', shirt2: '#94a3b8', smaPocket: true, angry: true, bgTop: '#382218', bgBot: '#120a07' } },
+      { id: 's7', name: 'Dinda', cat: 'Sekolah 3D', desc: 'Ketua kelas disiplin, berhijab putih dan selalu catat pelanggaran.', voice: 'kinan', style: { skin: '#ecc2a1', hair: '#f1f5f9', hijab: true, shirt: '#e2e8f0', shirt2: '#cbd5e1', glasses: true, bgTop: '#1f2b3a', bgBot: '#080e16' } },
+      { id: 's8', name: 'Bima', cat: 'Sekolah 3D', desc: 'Kapten basket sekolah dengan ikat kepala hijau neon.', voice: 'arga', style: { skin: '#bd835b', hair: '#1c1917', hairStyle: 'headband', shirt: '#f8fafc', shirt2: '#cbd5e1', smaPocket: true, bgTop: '#143322', bgBot: '#06100a' } },
+      { id: 's9', name: 'Siti', cat: 'Sekolah 3D', desc: 'Siswi ceria yang selalu tahu info terbaru di mading sekolah.', voice: 'female', style: { skin: '#e8bc99', hair: '#3b2416', hairStyle: 'pigtails', shirt: '#f8fafc', shirt2: '#cbd5e1', smaPocket: true, bgTop: '#361e2e', bgBot: '#10080d' } },
+      { id: 's10', name: 'Kevin', cat: 'Sekolah 3D', desc: 'Juara olimpiade sains, serius dan sering diminta contekan.', voice: 'fajar', style: { skin: '#ecc9a8', hair: '#3f2e21', hairStyle: 'neat', shirt: '#f8fafc', shirt2: '#cbd5e1', smaPocket: true, glasses: true, angry: true, bgTop: '#1b2b2c', bgBot: '#070f10' } },
+      { id: 's11', name: 'Pak Satpam', cat: 'Sekolah 3D', desc: 'Penjaga gerbang sekolah berkumis yang galak sama yang telat.', voice: 'wawan', style: { skin: '#b57b56', hair: '#1e293b', hairStyle: 'cap', shirt: '#64748b', shirt2: '#334155', mustache: true, bgTop: '#1d2633', bgBot: '#080c12' } },
+      { id: 's12', name: 'Aldi', cat: 'Sekolah 3D', desc: 'Si tukang tidur di pojok belakang kelas yang celetukannya absurd.', voice: 'oji', style: { skin: '#d8a480', hair: '#27272a', hairStyle: 'spiky', shirt: '#f8fafc', shirt2: '#cbd5e1', smaPocket: true, bgTop: '#242130', bgBot: '#0b0a12' } },
+
+      // === KELUARGA BLOK (6 Karakter, mirip video 2) ===
+      { id: 'k1', name: 'Arga', cat: 'Keluarga Blok', desc: 'Kakak laki-laki 17 th, jaket merah petir, percaya diri jadi tokoh utama.', voice: 'arga', style: { skin: '#dba97f', hair: '#1c1917', hairStyle: 'spiky', shirt: '#c83e3b', shirt2: '#991b1b', lightning: true, bgTop: '#3a1a1a', bgBot: '#120707' } },
+      { id: 'k2', name: 'Kinan', cat: 'Keluarga Blok', desc: 'Adik perempuan 16 th, kaos pink bunga, paling pintar & kritis di rumah.', voice: 'kinan', style: { skin: '#e8b994', hair: '#4a2c1d', hairStyle: 'pigtails', shirt: '#f4a9b8', shirt2: '#db7a91', flower: true, bgTop: '#381d28', bgBot: '#12070c' } },
+      { id: 'k3', name: 'Oji', cat: 'Keluarga Blok', desc: 'Bungsu 9 th, kaos garis biru-kuning & plester hidung, paling lucu.', voice: 'oji', style: { skin: '#c98e62', hair: '#18181b', hairStyle: 'spiky', shirt: '#2563eb', shirt2: '#1d4ed8', stripe: '#facc15', noseBandaid: true, bgTop: '#162940', bgBot: '#060c14' } },
+      { id: 'k4', name: 'Bu Endang', cat: 'Keluarga Blok', desc: 'Mamah 45 th, daster ungu bunga, jago masak & paling berkuasa.', voice: 'endang', style: { skin: '#d8a279', hair: '#1c1917', hairStyle: 'bun', shirt: '#8b5cf6', shirt2: '#6d28d9', mole: true, bgTop: '#2c1b3b', bgBot: '#0e0814' } },
+      { id: 'k5', name: 'Pak Wawan', cat: 'Keluarga Blok', desc: 'Abah 48 th, baju koko hijau & sarung kotak, kalem tapi plot twist.', voice: 'wawan', style: { skin: '#cf9870', hair: '#4b5563', hairStyle: 'neat', shirt: '#5b8a72', shirt2: '#3f6351', goatee: true, bgTop: '#1b3026', bgBot: '#07110d' } },
+      { id: 'k6', name: 'Nenek Sari', cat: 'Keluarga Blok', desc: 'Nenek penyayang dengan kacamata bulat, suka kasih wejangan kocak.', voice: 'endang', style: { skin: '#deb08e', hair: '#9ca3af', hairStyle: 'bun', shirt: '#b45309', shirt2: '#78350f', glasses: true, bgTop: '#332316', bgBot: '#120b06' } },
+
+      // === KATEGORI LAINNYA ===
+      { id: 'kc1', name: 'KacaBro', cat: 'Ala Kacaurus', desc: 'Karakter komedi ekspresif khas cerita absurd viral.', voice: 'cartoon', style: { skin: '#ffd166', hair: '#111827', hairStyle: 'spiky', shirt: '#10b981', shirt2: '#047857', angry: true, bgTop: '#133326', bgBot: '#05100b' } },
+      { id: 'kc2', name: 'Bima Kacau', cat: 'Ala Kacaurus', desc: 'Sahabat drama receh dengan reaksi kaget berlebihan.', voice: 'oji', style: { skin: '#f5b78a', hair: '#7c2d12', hairStyle: 'wavy', shirt: '#38bdf8', shirt2: '#0284c7', noseBandaid: true, bgTop: '#142a3b', bgBot: '#060d14' } },
+      { id: 'd1', name: 'T-Rex Neon', cat: 'Dinosaurus Lucu', desc: 'Dinosaurus hijau neon mungil yang hobi joget & ngomel.', voice: 'cartoon', style: { kind: 'dino', shirt: '#00d97e', shirt2: '#047857', skin: '#b7f7d8', hair: '#00ff88' } },
+      { id: 'd2', name: 'Tricera Chibi', cat: 'Dinosaurus Lucu', desc: 'Dinosaurus biru kalem yang suka makan sayur & belajar.', voice: 'female', style: { kind: 'dino', shirt: '#38bdf8', shirt2: '#0369a1', skin: '#bae6fd', hair: '#facc15' } },
+      { id: 'c1', name: 'Bobo Chef', cat: 'Kartun 3D', desc: 'Koki mini penuh semangat untuk konten masak & komedi.', voice: 'male', style: { skin: '#e8b994', hair: '#5c3a21', hairStyle: 'cap', shirt: '#ffffff', shirt2: '#d4d4d8', mustache: true } },
+      { id: 'c2', name: 'Pipi Detektif', cat: 'Kartun 3D', desc: 'Detektif cilik yang selalu memecahkan misteri kelas.', voice: 'kinan', style: { skin: '#f0c4a0', hair: '#1e1b4b', hairStyle: 'pigtails', shirt: '#eab308', shirt2: '#a16207', glasses: true } },
+      { id: 'h1', name: 'Kucing Oren', cat: 'Hewan Berbicara', desc: 'Kucing barbar yang suka nyinyir tapi bikin ngakak.', voice: 'cartoon', style: { kind: 'animal', ears: 'cat', skin: '#fb923c', shirt: '#1e293b', hair: '#f472b6', bgColor: '#2a1c10' } },
+      { id: 'h2', name: 'Kapibara Chill', cat: 'Hewan Berbicara', desc: 'Kapibara santai maksimal yang nggak pernah panik.', voice: 'wawan', style: { kind: 'animal', ears: 'round', skin: '#a47148', shirt: '#15803d', hair: '#3b2416', bgColor: '#122419' } },
+      { id: 'm1', name: 'Gloop Hijau', cat: 'Monster Lucu', desc: 'Monster mata satu ramah yang suka muncul di malam hari.', voice: 'monster', style: { kind: 'monster', skin: '#10b981', hair: '#00ff88' } },
+      { id: 'm2', name: 'Unyu Ungu', cat: 'Monster Lucu', desc: 'Monster mini pengganggu tapi sebenarnya penakut.', voice: 'oji', style: { kind: 'monster', skin: '#a855f7', hair: '#facc15' } },
+      { id: 'r1', name: 'ARDEZ-01', cat: 'Robot', desc: 'Robot AI maskot resmi ARDEZ AI berwarna hitam hijau neon.', voice: 'monster', style: { kind: 'robot', shirt: '#182b21', shirt2: '#0b140f', hair: '#00ff88' } },
+      { id: 'r2', name: 'Cyra Bot', cat: 'Robot', desc: 'Asisten robot futuristik cepat tanggap.', voice: 'female', style: { kind: 'robot', shirt: '#1e293b', shirt2: '#0f172a', hair: '#38bdf8' } },
+      { id: 'a1', name: 'Renji', cat: 'Anime', desc: 'Karakter anime shonen penuh semangat untuk cerita aksi.', voice: 'arga', style: { skin: '#f3d0b5', hair: '#111827', hairStyle: 'spiky', shirt: '#0f172a', shirt2: '#020617', angry: true, bgTop: '#162c22', bgBot: '#050b08' } },
+      { id: 'a2', name: 'Hana', cat: 'Anime', desc: 'Karakter anime kawaii ceria untuk storytelling.', voice: 'kinan', style: { skin: '#f6d8c3', hair: '#ec4899', hairStyle: 'pigtails', shirt: '#f8fafc', shirt2: '#cbd5e1', bgTop: '#33152a', bgBot: '#10060d' } },
+      { id: 'ma1', name: 'Vlogger Dito', cat: 'Manusia Animasi', desc: 'Konten kreator animasi 3D gaya santai.', voice: 'arga', style: { skin: '#d9a47e', hair: '#27272a', hairStyle: 'headband', shirt: '#00b960', shirt2: '#047857' } },
+      { id: 'ab1', name: 'TV Kepala', cat: 'Absurd & Unik', desc: 'Karakter meme viral berkepala monitor neon.', voice: 'monster', style: { kind: 'absurd', shirt: '#27272a', hair: '#00ff88', pants: '#09090b', symbol: 'ARDEZ' } },
+      { id: 'ab2', name: 'ERROR-404', cat: 'Absurd & Unik', desc: 'Karakter glitch absurd buat komedi TikTok.', voice: 'cartoon', style: { kind: 'absurd', shirt: '#1e1b4b', hair: '#38bdf8', pants: '#0f172a', symbol: '404' } },
+      { id: 'o1', name: 'AMZ Shadow', cat: 'Original', desc: 'Karakter original eksklusif AMZ RAPZ DINZZ.', voice: 'bagas', style: { skin: '#d19c77', hair: '#00ff88', hairStyle: 'spiky', shirt: '#090f0c', shirt2: '#020503', scar: true, bgTop: '#0d2b1c', bgBot: '#020604' } },
+      { id: 'o2', name: 'Dinzz Cyber', cat: 'Original', desc: 'Pahlawan masa depan dengan kacamata futuristik.', voice: 'arga', style: { skin: '#e0b08a', hair: '#18181b', hairStyle: 'blondeStreak', shirt: '#112219', shirt2: '#07110b', glasses: true, bgTop: '#113322', bgBot: '#040a07' } }
+    ];
+
+    /* ------------------------------------------------------------
+       App State (Persisted in localStorage)
+    ------------------------------------------------------------ */
+    let state = {
+      activeTab: 'studio',
+      activeCategory: 'Semua',
+      charSearch: '',
+      characters: DEFAULT_CHARACTERS,
+      selectedCharIds: ['s1', 's2', 's3'],
+      ratio: '9:16',
+      mode: 'AI Cartoon 3D',
+      storyPrompt: 'Di kelas XI IPS, Bagas bingung ngerjain latihan matematika. Fikri diam-diam membantu sebelum pindah sekolah, ditemani Fajar yang panik olimpiade.',
+      locationId: 'sekolah',
+      aiEngineId: 'veo',
+      subtitleOn: true,
+      subLang: 'id',
+      subColor: '#ffd83d',
+      subSize: 16,
+      subPos: 'bottom',
+      subAnim: 'pop',
+      subSample: 'MASA HARUS GUA TAMBAHIN SATU-SATU?',
+      voiceId: 'bagas',
+      autoDialogue: true,
+      lipSync: true,
+      duration: '15s',
+      quality: '1080p',
+      motion: 'talk',
+      expression: 'auto',
+      vfx: 'none',
+      bgm: 'drama',
+      transition: 'cut',
+      chatProvider: 'gemini',
+      apiKeys: {},      // { providerId: { key, endpoint, connected, lastStatus } }
+      gallery: [],      // saved blueprints / uploaded images
+      chatMessages: [
+        {
+          role: 'assistant',
+          text: 'Halo! Saya AI Story Director di **ARDEZ AI** (by AMZ RAPZ DINZZ). Masukkan API Key **Gemini**, **Claude**, **OpenAI**, atau **OpenRouter** di menu **API** untuk membuat cerita, dialog karakter, dan prompt video otomatis secara real-time.\n\nTips: Kamu bisa pilih karakter Sekolah 3D (12 karakter) atau Keluarga Blok (6 karakter) di tab **Karakter**!'
+        }
+      ],
+      refImageName: '',
+      uploadedAudioName: ''
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          // Ensure newly added defaults exist
+          if (!Array.isArray(state.characters) || state.characters.length < 10) {
+            state.characters = DEFAULT_CHARACTERS;
+          }
+          if (!state.apiKeys) state.apiKeys = {};
+          if (!state.gallery) state.gallery = [];
+        }
+      } catch (e) { console.warn('localStorage load failed', e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Penyimpanan penuh (hapus beberapa foto di Galeri)');
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function openModal(html) {
+      const ov = document.getElementById('modalOverlay');
+      document.getElementById('modalCard').innerHTML = html;
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+    }
+
+    function closeModal() {
+      const ov = document.getElementById('modalOverlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+    }
+
+    /* ------------------------------------------------------------
+       Tab Navigation
+    ------------------------------------------------------------ */
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.view-panel').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isAct = btn.dataset.tab === tab;
+        btn.classList.toggle('pill-active', isAct);
+        btn.classList.toggle('text-[#9ab8a7]', !isAct);
+      });
+
+      if (tab === 'characters') renderCharacters();
+      if (tab === 'gallery') renderGallery();
+      if (tab === 'api') renderApiManager();
+      if (tab === 'chat') renderChat();
+      if (tab === 'studio') renderStudio();
+      saveState();
+    }
+
+    /* ------------------------------------------------------------
+       Studio Rendering
+    ------------------------------------------------------------ */
+    function initStaticDropdowns() {
+      // Video Modes
+      const mc = document.getElementById('videoModesContainer');
+      mc.innerHTML = VIDEO_MODES.map(m => `
+        <button data-mode="${escapeHtml(m)}" class="mode-btn btn-glass px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${state.mode === m ? 'pill-active' : ''}">${escapeHtml(m)}</button>
+      `).join('');
+      mc.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => {
+        state.mode = b.dataset.mode;
+        mc.querySelectorAll('.mode-btn').forEach(x => x.classList.toggle('pill-active', x.dataset.mode === state.mode));
+        saveState();
+      }));
+
+      // Locations
+      const locSel = document.getElementById('bgLocationSelect');
+      locSel.innerHTML = LOCATIONS.map(l => `<option value="${l.id}">${escapeHtml(l.name)}</option>`).join('');
+      locSel.value = state.locationId;
+
+      // Video AI Engines
+      const engSel = document.getElementById('aiEngineSelect');
+      engSel.innerHTML = AI_VIDEO_ENGINES.map(e => `<option value="${e.id}">${escapeHtml(e.name)}</option>`).join('');
+      engSel.value = state.aiEngineId;
+
+      // Voices
+      const vSel = document.getElementById('voicePresetSelect');
+      vSel.innerHTML = VOICE_PRESETS.map(v => `<option value="${v.id}">${escapeHtml(v.name)}</option>`).join('');
+      vSel.value = state.voiceId;
+
+      // Bind values
+      document.getElementById('storyPromptInput').value = state.storyPrompt;
+      document.getElementById('subtitleToggle').checked = state.subtitleOn;
+      document.getElementById('subLangSelect').value = state.subLang;
+      document.getElementById('subColorInput').value = state.subColor;
+      document.getElementById('subSizeRange').value = state.subSize;
+      document.getElementById('subPosSelect').value = state.subPos;
+      document.getElementById('subAnimSelect').value = state.subAnim;
+      document.getElementById('subSampleInput').value = state.subSample;
+      document.getElementById('autoDialogueToggle').checked = state.autoDialogue;
+      document.getElementById('lipSyncToggle').checked = state.lipSync;
+      document.getElementById('durationSelect').value = state.duration;
+      document.getElementById('qualitySelect').value = state.quality;
+      document.getElementById('motionSelect').value = state.motion;
+      document.getElementById('expressionSelect').value = state.expression;
+      document.getElementById('vfxSelect').value = state.vfx;
+      document.getElementById('bgmSelect').value = state.bgm;
+      document.getElementById('transitionSelect').value = state.transition;
+      document.getElementById('chatProviderSelect').value = state.chatProvider;
+    }
+
+    function renderStudio() {
+      // Ratio styling
+      const frame = document.getElementById('stageFrame');
+      if (state.ratio === '9:16') { frame.style.width = '210px'; frame.style.height = '372px'; }
+      else if (state.ratio === '16:9') { frame.style.width = '100%'; frame.style.height = '205px'; }
+      else { frame.style.width = '265px'; frame.style.height = '265px'; }
+
+      document.querySelectorAll('.ratio-btn').forEach(b => {
+        b.classList.toggle('pill-active', b.dataset.ratio === state.ratio);
+      });
+
+      // Background location
+      const loc = LOCATIONS.find(l => l.id === state.locationId) || LOCATIONS[0];
+      frame.className = `relative overflow-hidden rounded-2xl border border-[#00ff88]/30 shadow-2xl transition-all duration-300 flex flex-col justify-between ${loc.css}`;
+      document.getElementById('stageBgLabel').textContent = loc.name;
+      document.getElementById('stageDurationLabel').textContent = `${state.duration} • ${state.quality}`;
+
+      // Stage decor
+      const decor = document.getElementById('stageDecor');
+      if (loc.id === 'sekolah') {
+        decor.innerHTML = `<div class="absolute top-12 left-3 right-3 h-16 rounded-md bg-white/90 border-2 border-[#475569]/40 flex items-center justify-center text-[8px] font-black text-[#1e293b]/70 tracking-wider">MADING XI IPS • ULANGAN SENIN</div>`;
+      } else if (loc.id === 'warung') {
+        decor.innerHTML = `<div class="absolute top-10 left-0 right-0 h-11 bg-[#dc2626] flex items-center justify-center text-white font-black text-[11px] tracking-widest shadow">TOKO LIM • SEMBAKO</div>`;
+      } else if (loc.id === 'rumah') {
+        decor.innerHTML = `<div class="absolute top-11 left-3 w-12 h-14 bg-[#e0f2fe]/80 border-2 border-[#7c2d12]/60 rounded-sm"></div><div class="absolute top-11 right-4 w-10 h-12 bg-[#fef3c7]/80 border border-[#7c2d12]/40 rounded-sm"></div>`;
+      } else {
+        decor.innerHTML = '';
+      }
+
+      // Cast on stage
+      const selectedChars = state.selectedCharIds
+        .map(id => state.characters.find(c => c.id === id))
+        .filter(Boolean);
+
+      document.getElementById('selectedCountLabel').textContent = selectedChars.length;
+      const castEl = document.getElementById('stageCast');
+      const motionCls = `motion-${state.motion}`;
+      const vfxFilter = state.vfx === 'glow' ? 'drop-shadow(0 0 10px rgba(0,255,136,0.65))' : (state.vfx === 'cinematic' ? 'contrast(1.1) saturate(1.15)' : '');
+
+      if (selectedChars.length === 0) {
+        castEl.innerHTML = `<div class="text-center text-[11px] text-white/80 bg-black/50 px-3 py-2 rounded-xl border border-white/15">Pilih karakter dulu di tab <b>Karakter</b></div>`;
+      } else {
+        const displayChars = selectedChars.slice(0, 4);
+        const sz = displayChars.length === 1 ? 'w-32 h-32' : (displayChars.length === 2 ? 'w-24 h-24' : 'w-16 h-16 sm:w-20 sm:h-20');
+        castEl.innerHTML = displayChars.map((c, idx) => `
+          <div class="flex flex-col items-center ${motionCls}" style="animation-delay: ${idx * 0.16}s; filter: ${vfxFilter};">
+            <div class="${sz} rounded-2xl overflow-hidden border border-white/25 shadow-xl bg-black/25">${renderCharSvg(c)}</div>
+            <span class="mt-1 text-[8px] font-bold px-1.5 py-0.5 rounded bg-black/70 text-[#baffde] border border-[#00ff88]/30 max-w-[74px] truncate">${escapeHtml(c.name)}</span>
+          </div>
+        `).join('');
+      }
+
+      // Selected cast strip
+      const strip = document.getElementById('selectedCastStrip');
+      strip.innerHTML = selectedChars.map((c, i) => `
+        <button data-remove-char="${c.id}" class="flex items-center gap-1.5 glass rounded-xl pr-2.5 pl-1 py-1 flex-shrink-0 border border-[#00ff88]/35 hover:border-rose-400">
+          <div class="w-7 h-7 rounded-lg overflow-hidden">${renderCharSvg(c)}</div>
+          <div class="text-left leading-tight">
+            <div class="text-[10px] font-extrabold text-[#baffde]">#${i+1} ${escapeHtml(c.name)}</div>
+            <div class="text-[8px] text-[#9ab8a7]">Tap hapus</div>
+          </div>
+        </button>
+      `).join('') || `<span class="text-[11px] text-[#9ab8a7]">Belum ada karakter dipilih.</span>`;
+
+      strip.querySelectorAll('[data-remove-char]').forEach(btn => btn.addEventListener('click', () => {
+        state.selectedCharIds = state.selectedCharIds.filter(id => id !== btn.dataset.removeChar);
+        renderStudio();
+        saveState();
+      }));
+
+      // Subtitle Preview (Strict ON/OFF)
+      const subWrap = document.getElementById('stageSubtitleWrap');
+      const subBody = document.getElementById('subtitleControlsBody');
+      subWrap.style.display = state.subtitleOn ? 'flex' : 'none';
+      subBody.style.opacity = state.subtitleOn ? '1' : '0.42';
+      subBody.style.pointerEvents = state.subtitleOn ? 'auto' : 'none';
+
+      if (state.subtitleOn) {
+        subWrap.style.top = state.subPos === 'top' ? '34px' : (state.subPos === 'middle' ? '45%' : 'auto');
+        subWrap.style.bottom = state.subPos === 'bottom' ? '16px' : 'auto';
+        const speaker = selectedChars[0] ? selectedChars[0].name.toUpperCase() : 'KARAKTER';
+        document.getElementById('stageSpeakerBadge').textContent = speaker;
+        const txt = document.getElementById('stageSubtitleText');
+        txt.textContent = state.subSample || (state.subLang === 'en' ? 'HOW DO I SOLVE THIS?!' : 'MASA HARUS GUA TAMBAHIN SATU-SATU?');
+        txt.style.color = state.subColor;
+        txt.style.fontSize = `${state.subSize}px`;
+        txt.className = `font-black leading-tight sub-stroke px-1 ${state.subAnim !== 'none' ? 'sub-anim-' + state.subAnim : ''}`;
+      }
+      document.getElementById('subSizeVal').textContent = state.subSize;
+
+      updateApiStatusBadges();
+    }
+
+    function updateApiStatusBadges() {
+      const videoConnected = AI_VIDEO_ENGINES.filter(e => state.apiKeys[e.id]?.key).length;
+      const llmConnected = AI_LLM_ENGINES.filter(e => state.apiKeys[e.id]?.key).length;
+      const total = videoConnected + llmConnected;
+
+      document.getElementById('headerApiDot').className = `w-2 h-2 rounded-full ${total > 0 ? 'bg-[#00ff88]' : 'bg-amber-400'}`;
+      document.getElementById('headerApiText').textContent = total > 0 ? `${total} API Terpasang` : 'API Belum Aktif';
+
+      const curEng = state.apiKeys[state.aiEngineId];
+      const badge = document.getElementById('selectedEngineStatusBadge');
+      if (curEng?.key) {
+        badge.textContent = curEng.connected ? 'Terhubung' : 'Key Tersimpan (Belum Dites)';
+        badge.className = curEng.connected ? 'text-[#00ff88] font-bold' : 'text-cyan-300 font-semibold';
+      } else {
+        badge.textContent = 'Belum Terhubung';
+        badge.className = 'text-amber-300 font-semibold';
+      }
+
+      const cp = state.apiKeys[state.chatProvider];
+      const cpBadge = document.getElementById('chatProviderBadge');
+      if (cp?.key) {
+        cpBadge.textContent = cp.connected ? 'Terhubung' : 'Key Tersimpan';
+        cpBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-[#00ff88]/20 text-[#00ff88] border border-[#00ff88]/40';
+      } else {
+        cpBadge.textContent = 'Belum Terhubung';
+        cpBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
+      }
+
+      const sumEl = document.getElementById('apiConnectedSummary');
+      if (sumEl) sumEl.textContent = `${total} API Terpasang`;
+    }
+
+    /* ------------------------------------------------------------
+       Characters View (Multi-select + Rename + Upload)
+    ------------------------------------------------------------ */
+    function renderCharacters() {
+      const chipsEl = document.getElementById('charCategoryChips');
+      chipsEl.innerHTML = CATEGORIES.map(cat => `
+        <button data-cat="${escapeHtml(cat)}" class="cat-chip btn-glass px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap ${state.activeCategory === cat ? 'pill-active' : ''}">${escapeHtml(cat)}</button>
+      `).join('');
+      chipsEl.querySelectorAll('.cat-chip').forEach(btn => btn.addEventListener('click', () => {
+        state.activeCategory = btn.dataset.cat;
+        renderCharacters();
+      }));
+
+      const q = (state.charSearch || '').trim().toLowerCase();
+      const filtered = state.characters.filter(c => {
+        const matchCat = state.activeCategory === 'Semua' || c.cat === state.activeCategory;
+        const matchQ = !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('characterGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass rounded-2xl p-6 text-center text-xs text-[#9ab8a7]">Karakter tidak ditemukan. Coba kata kunci lain atau upload karakter sendiri.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const selIdx = state.selectedCharIds.indexOf(c.id);
+        const isSel = selIdx !== -1;
+        return `
+        <div class="char-card glass rounded-2xl p-2.5 flex flex-col gap-2 relative cursor-pointer ${isSel ? 'selected' : ''}" data-char-id="${c.id}">
+          ${isSel ? `<span class="absolute top-2 left-2 z-10 w-6 h-6 rounded-full bg-[#00ff88] text-[#021209] font-black text-xs flex items-center justify-center shadow-[0_0_14px_rgba(0,255,136,0.7)]">${selIdx+1}</span>` : ''}
+          <button data-edit-char="${c.id}" class="absolute top-2 right-2 z-10 w-7 h-7 rounded-lg bg-black/65 border border-white/20 flex items-center justify-center text-white/80 hover:text-[#00ff88]" title="Ubah Nama & Deskripsi">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </button>
+          <div class="aspect-square w-full rounded-xl overflow-hidden bg-black/40 border border-white/10">
+            ${renderCharSvg(c)}
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <h3 class="text-xs font-extrabold truncate">${escapeHtml(c.name)}</h3>
+            </div>
+            <p class="text-[9px] text-[#00ff88] font-semibold truncate">${escapeHtml(c.cat)}</p>
+            <p class="text-[10px] text-[#9ab8a7] line-clamp-2 leading-snug mt-0.5">${escapeHtml(c.desc)}</p>
+          </div>
+        </div>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-char-id]').forEach(card => card.addEventListener('click', (e) => {
+        if (e.target.closest('[data-edit-char]')) return;
+        const id = card.dataset.charId;
+        if (state.selectedCharIds.includes(id)) {
+          state.selectedCharIds = state.selectedCharIds.filter(x => x !== id);
+        } else {
+          state.selectedCharIds.push(id);
+          const ch = state.characters.find(x => x.id === id);
+          if (ch?.voice) state.voiceId = ch.voice;
+          // Auto-match background when picking Sekolah 3D / Keluarga Blok
+          if (ch?.cat === 'Sekolah 3D') state.locationId = 'sekolah';
+          if (ch?.cat === 'Keluarga Blok') state.locationId = 'rumah';
+          document.getElementById('bgLocationSelect').value = state.locationId;
+          document.getElementById('voicePresetSelect').value = state.voiceId;
+        }
+        renderCharacters();
+        renderStudio();
+        saveState();
+      }));
+
+      grid.querySelectorAll('[data-edit-char]').forEach(btn => btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const ch = state.characters.find(x => x.id === btn.dataset.editChar);
+        if (!ch) return;
+        openModal(`
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-black">Ubah Nama Karakter</h3>
+            <button onclick="closeModal()" class="text-[#9ab8a7] hover:text-white text-lg font-bold">✕</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 rounded-xl overflow-hidden border border-[#00ff88]/40 flex-shrink-0">${renderCharSvg(ch)}</div>
+            <div class="text-xs text-[#9ab8a7]">Kategori: <span class="text-[#00ff88] font-semibold">${escapeHtml(ch.cat)}</span></div>
+          </div>
+          <div class="space-y-2.5">
+            <div>
+              <label class="text-[11px] font-semibold text-[#9ab8a7] block mb-1">Nama Karakter</label>
+              <input id="editCharNameInput" class="input-glass w-full rounded-xl px-3 py-2 text-sm font-bold" value="${escapeHtml(ch.name)}" />
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-[#9ab8a7] block mb-1">Deskripsi Singkat</label>
+              <textarea id="editCharDescInput" rows="2" class="input-glass w-full rounded-xl px-3 py-2 text-xs">${escapeHtml(ch.desc)}</textarea>
+            </div>
+          </div>
+          <div class="flex gap-2 justify-end">
+            ${ch.customImg ? `<button id="deleteCustomCharBtn" class="btn-glass px-3 py-2 rounded-xl text-xs text-rose-300 font-bold">Hapus</button>` : ''}
+            <button onclick="closeModal()" class="btn-glass px-4 py-2 rounded-xl text-xs font-semibold">Batal</button>
+            <button id="saveCharEditBtn" class="btn-neon px-4 py-2 rounded-xl text-xs">Simpan</button>
+          </div>
+        `);
+        document.getElementById('saveCharEditBtn').addEventListener('click', () => {
+          const newName = document.getElementById('editCharNameInput').value.trim();
+          const newDesc = document.getElementById('editCharDescInput').value.trim();
+          if (newName) ch.name = newName;
+          if (newDesc) ch.desc = newDesc;
+          saveState();
+          renderCharacters();
+          renderStudio();
+          closeModal();
+          showToast(`Karakter "${ch.name}" berhasil diperbarui`);
+        });
+        const delBtn = document.getElementById('deleteCustomCharBtn');
+        if (delBtn) delBtn.addEventListener('click', () => {
+          state.characters = state.characters.filter(x => x.id !== ch.id);
+          state.selectedCharIds = state.selectedCharIds.filter(x => x !== ch.id);
+          saveState();
+          renderCharacters();
+          renderStudio();
+          closeModal();
+          showToast('Karakter kustom dihapus');
+        });
+      }));
+    }
+
+    /* ------------------------------------------------------------
+       AI Chat (Real Gemini API Direct Support + Honest Status)
+    ------------------------------------------------------------ */
+    function renderChat() {
+      const box = document.getElementById('chatMessages');
+      box.innerHTML = state.chatMessages.map(m => {
+        const isUser = m.role === 'user';
+        return `
+        <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${isUser ? 'bg-[#00ff88] text-[#021209] font-semibold' : 'glass border border-white/10 text-[#ecfff5]'}">
+            ${escapeHtml(m.text)}
+            ${!isUser && m.promptReady ? `<button data-use-prompt="${escapeHtml(m.promptReady)}" class="mt-2 block btn-glass px-2.5 py-1 rounded-lg text-[10px] font-bold text-[#00ff88]">↳ Pakai di Studio</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+      box.querySelectorAll('[data-use-prompt]').forEach(b => b.addEventListener('click', () => {
+        state.storyPrompt = b.dataset.usePrompt;
+        document.getElementById('storyPromptInput').value = state.storyPrompt;
+        saveState();
+        switchTab('studio');
+        showToast('Ide cerita dipindahkan ke Studio');
+      }));
+      box.scrollTop = box.scrollHeight;
+      updateApiStatusBadges();
+    }
+
+    async function sendChatMessage(text) {
+      const msg = (text || document.getElementById('chatInput').value).trim();
+      if (!msg) return;
+      document.getElementById('chatInput').value = '';
+      state.chatMessages.push({ role: 'user', text: msg });
+      renderChat();
+
+      const prov = state.chatProvider;
+      const conf = state.apiKeys[prov];
+      const provObj = AI_LLM_ENGINES.find(e => e.id === prov);
+
+      if (!conf?.key) {
+        state.chatMessages.push({
+          role: 'assistant',
+          text: `Status ${provObj.name}: BELUM TERHUBUNG.\n\nSaya tidak menghasilkan respons AI palsu. Silakan pasang API Key resmi ${provObj.name} di menu API Manager agar cerita, dialog, dan prompt video otomatis benar-benar dibuat oleh AI.`
+        });
+        renderChat();
+        saveState();
+        return;
+      }
+
+      const selectedNames = state.selectedCharIds.map(id => state.characters.find(c => c.id === id)?.name).filter(Boolean).join(', ');
+      const sysCtx = `Kamu adalah AI Story Director untuk aplikasi ARDEZ AI (developer: AMZ RAPZ DINZZ). Karakter aktif pengguna: ${selectedNames || 'belum dipilih'}. Buat jawaban dalam Bahasa Indonesia yang ringkas, seru, cocok untuk video pendek viral (TikTok/Shorts) dengan dialog karakter dan prompt video visual 3D.`;
+
+      try {
+        let reply = '';
+        if (prov === 'gemini') {
+          const url = `${conf.endpoint || provObj.endpoint}?key=${encodeURIComponent(conf.key)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: `${sysCtx}\n\nPermintaan: ${msg}` }] }]
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Respons kosong dari Gemini API.';
+        } else if (prov === 'claude') {
+          const res = await fetch(conf.endpoint || provObj.endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-api-key': conf.key,
+              'anthropic-version': '2023-06-01',
+              'anthropic-dangerous-direct-browser-access': 'true'
+            },
+            body: JSON.stringify({
+              model: 'claude-3-5-sonnet-latest',
+              max_tokens: 700,
+              system: sysCtx,
+              messages: [{ role: 'user', content: msg }]
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          reply = data?.content?.[0]?.text || 'Respons kosong dari Claude API.';
+        } else {
+          const res = await fetch(conf.endpoint || provObj.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${conf.key}` },
+            body: JSON.stringify({
+              model: prov === 'openrouter' ? 'google/gemini-2.0-flash-001' : 'gpt-4o-mini',
+              messages: [{ role: 'system', content: sysCtx }, { role: 'user', content: msg }]
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          reply = data?.choices?.[0]?.message?.content || 'Respons kosong dari API.';
+        }
+        state.apiKeys[prov].connected = true;
+        state.chatMessages.push({ role: 'assistant', text: reply, promptReady: reply.slice(0, 420) });
+      } catch (err) {
+        state.chatMessages.push({
+          role: 'assistant',
+          text: `Gagal menghubungi ${provObj.name} API (${err.message}). Pastikan API Key valid, kuota aktif, dan endpoint mendukung akses langsung dari browser.`
+        });
+      }
+      saveState();
+      renderChat();
+    }
+
+    /* ------------------------------------------------------------
+       Build Honest Project Blueprint & Generate Trigger
+    ------------------------------------------------------------ */
+    function buildBlueprint() {
+      const chars = state.selectedCharIds.map(id => state.characters.find(c => c.id === id)).filter(Boolean);
+      const loc = LOCATIONS.find(l => l.id === state.locationId) || LOCATIONS[0];
+      const eng = AI_VIDEO_ENGINES.find(e => e.id === state.aiEngineId) || AI_VIDEO_ENGINES[0];
+      const voice = VOICE_PRESETS.find(v => v.id === state.voiceId) || VOICE_PRESETS[0];
+      return {
+        id: 'proj_' + Date.now(),
+        app: 'ARDEZ AI',
+        developer: 'AMZ RAPZ DINZZ',
+        createdAt: new Date().toISOString(),
+        type: 'blueprint',
+        title: `${state.mode} — ${chars.map(c => c.name).slice(0,2).join(' & ') || 'Tanpa Karakter'}`,
+        mode: state.mode,
+        engine: eng.name,
+        engineId: eng.id,
+        ratio: state.ratio,
+        duration: state.duration,
+        quality: state.quality,
+        location: loc.name,
+        locationId: loc.id,
+        characters: chars.map(c => ({ id: c.id, name: c.name, cat: c.cat })),
+        prompt: state.storyPrompt,
+        subtitle: { enabled: state.subtitleOn, lang: state.subLang, color: state.subColor, size: state.subSize, pos: state.subPos, anim: state.subAnim, sample: state.subSample },
+        voice: { id: voice.id, name: voice.name, autoDialogue: state.autoDialogue, lipSync: state.lipSync },
+        settings: { motion: state.motion, expression: state.expression, vfx: state.vfx, bgm: state.bgm, transition: state.transition },
+        status: state.apiKeys[eng.id]?.key ? 'API Terpasang (Menunggu Endpoint Video)' : 'Belum Terhubung (Blueprint Tersimpan)'
+      };
+    }
+
+    function handleGenerateVideo() {
+      const eng = AI_VIDEO_ENGINES.find(e => e.id === state.aiEngineId) || AI_VIDEO_ENGINES[0];
+      const conf = state.apiKeys[eng.id];
+      const bp = buildBlueprint();
+
+      if (!conf?.key) {
+        openModal(`
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-black text-amber-300 flex items-center gap-2">⚠️ Status: Belum Terhubung</h3>
+            <button onclick="closeModal()" class="text-[#9ab8a7] text-lg font-bold">✕</button>
+          </div>
+          <p class="text-xs text-[#d6e7dd] leading-relaxed">
+            Mesin <b>${escapeHtml(eng.name)}</b> belum memiliki API Key resmi di perangkat kamu. Sesuai ketentuan ARDEZ AI, aplikasi <b>tidak membuat video palsu</b>.
+          </p>
+          <div class="glass rounded-xl p-3 text-[11px] space-y-1 text-[#9ab8a7]">
+            <div>• Karakter: <b class="text-white">${escapeHtml(bp.characters.map(c=>c.name).join(', ') || 'Belum dipilih')}</b></div>
+            <div>• Lokasi: <b class="text-white">${escapeHtml(bp.location)}</b></div>
+            <div>• Rasio / Durasi: <b class="text-white">${bp.ratio} / ${bp.duration}</b></div>
+            <div>• Subtitle: <b class="text-white">${bp.subtitle.enabled ? 'ON ('+bp.subtitle.lang.toUpperCase()+')' : 'OFF'}</b></div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button id="modalSaveBlueprintBtn" class="btn-glass flex-1 py-2.5 rounded-xl text-xs font-bold text-[#00ff88]">Simpan Blueprint ke Galeri</button>
+            <button id="modalOpenApiBtn" class="btn-neon flex-1 py-2.5 rounded-xl text-xs">Pasang API Key</button>
+          </div>
+        `);
+        document.getElementById('modalOpenApiBtn').addEventListener('click', () => { closeModal(); switchTab('api'); });
+        document.getElementById('modalSaveBlueprintBtn').addEventListener('click', () => {
+          state.gallery.unshift(bp);
+          saveState();
+          closeModal();
+          switchTab('gallery');
+          showToast('Blueprint proyek disimpan ke Galeri');
+        });
+        return;
+      }
+
+      // If API Key is installed, store project & show honest official dispatch modal
+      state.gallery.unshift(bp);
+      saveState();
+      openModal(`
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-[#00ff88]">Payload Siap Dikirim</h3>
+          <button onclick="closeModal()" class="text-[#9ab8a7] text-lg font-bold">✕</button>
+        </div>
+        <p class="text-xs text-[#d6e7dd] leading-relaxed">
+          API Key <b>${escapeHtml(eng.name)}</b> terdeteksi. Proyek sudah disimpan ke <b>Galeri</b>. Kamu bisa menyalin payload resmi JSON atau mengunduhnya untuk dikirim ke endpoint API resmi.
+        </p>
+        <pre class="bg-black/60 border border-white/10 rounded-xl p-2.5 text-[10px] text-[#00ff88] max-h-40 overflow-auto">${escapeHtml(JSON.stringify(bp, null, 2))}</pre>
+        <div class="flex gap-2">
+          <button id="copyPayloadBtn" class="btn-glass flex-1 py-2 rounded-xl text-xs font-bold">Salin Prompt/JSON</button>
+          <button id="downloadPayloadBtn" class="btn-neon flex-1 py-2 rounded-xl text-xs">Download JSON</button>
+        </div>
+      `);
+      document.getElementById('copyPayloadBtn').addEventListener('click', () => {
+        copyText(JSON.stringify(bp, null, 2));
+        showToast('Payload JSON disalin');
+      });
+      document.getElementById('downloadPayloadBtn').addEventListener('click', () => {
+        downloadFile(`${bp.id}.json`, JSON.stringify(bp, null, 2), 'application/json');
+      });
+    }
+
+    /* ------------------------------------------------------------
+       Gallery View
+    ------------------------------------------------------------ */
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      if (!state.gallery.length) {
+        grid.innerHTML = `<div class="col-span-full glass rounded-3xl p-8 text-center space-y-2">
+          <div class="text-2xl">🎬</div>
+          <div class="text-sm font-bold">Galeri Masih Kosong</div>
+          <p class="text-xs text-[#9ab8a7]">Buat proyek di Studio lalu simpan blueprint/hasil, atau upload foto dari galeri HP.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = state.gallery.map(item => {
+        const isImg = item.type === 'photo';
+        return `
+        <div class="glass rounded-2xl p-3 flex flex-col gap-2.5">
+          ${isImg ? `<img src="${item.dataUrl}" class="w-full h-40 object-cover rounded-xl border border-white/10" />` : `
+            <div class="rounded-xl p-3 bg-gradient-to-br from-[#0e2619] to-[#050d08] border border-[#00ff88]/25 space-y-1">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="font-bold text-[#00ff88]">${escapeHtml(item.engine)}</span>
+                <span class="text-[#9ab8a7]">${escapeHtml(item.ratio)} • ${escapeHtml(item.duration)}</span>
+              </div>
+              <div class="text-xs font-extrabold truncate">${escapeHtml(item.title)}</div>
+              <p class="text-[10px] text-[#9ab8a7] line-clamp-2">${escapeHtml(item.prompt)}</p>
+              <span class="inline-block text-[9px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25">${escapeHtml(item.status || 'Tersimpan')}</span>
+            </div>
+          `}
+          <div class="flex items-center justify-between gap-1.5 mt-auto">
+            <span class="text-[10px] text-[#9ab8a7] truncate">${new Date(item.createdAt).toLocaleString('id-ID')}</span>
+            <div class="flex gap-1.5">
+              ${isImg ? `<button data-dl-img="${item.id}" class="btn-glass px-2.5 py-1 rounded-lg text-[10px] font-bold text-[#00ff88]">Download</button>` : `<button data-dl-bp="${item.id}" class="btn-glass px-2.5 py-1 rounded-lg text-[10px] font-bold text-[#00ff88]">Download</button>`}
+              <button data-del-gal="${item.id}" class="btn-glass px-2.5 py-1 rounded-lg text-[10px] font-bold text-rose-300">Hapus</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-del-gal]').forEach(b => b.addEventListener('click', () => {
+        state.gallery = state.gallery.filter(x => x.id !== b.dataset.delGal);
+        saveState();
+        renderGallery();
+        showToast('Item dihapus dari Galeri');
+      }));
+      grid.querySelectorAll('[data-dl-bp]').forEach(b => b.addEventListener('click', () => {
+        const it = state.gallery.find(x => x.id === b.dataset.dlBp);
+        if (it) downloadFile(`${it.id}.json`, JSON.stringify(it, null, 2), 'application/json');
+      }));
+      grid.querySelectorAll('[data-dl-img]').forEach(b => b.addEventListener('click', () => {
+        const it = state.gallery.find(x => x.id === b.dataset.dlImg);
+        if (it) {
+          const a = document.createElement('a');
+          a.href = it.dataUrl;
+          a.download = it.title || 'ardez-photo.png';
+          a.click();
+        }
+      }));
+    }
+
+    /* ------------------------------------------------------------
+       API Manager View
+    ------------------------------------------------------------ */
+    function renderApiList(containerId, list, typeLabel) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = list.map(api => {
+        const saved = state.apiKeys[api.id] || {};
+        const statusTxt = saved.key ? (saved.connected ? 'Terhubung' : 'Key Tersimpan') : 'Belum Terhubung';
+        const statusCls = saved.key ? (saved.connected ? 'text-[#00ff88] bg-[#00ff88]/15 border-[#00ff88]/35' : 'text-cyan-300 bg-cyan-500/15 border-cyan-400/35') : 'text-amber-300 bg-amber-500/15 border-amber-400/30';
+        return `
+        <div class="glass rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold">${escapeHtml(api.name)}</h4>
+              <p class="text-[10px] text-[#9ab8a7]">${escapeHtml(api.docs)}</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${statusCls}">${statusTxt}</span>
+          </div>
+          <div class="space-y-1.5">
+            <input type="password" data-api-key="${api.id}" value="${escapeHtml(saved.key || '')}" placeholder="Tempel API Key resmi ${escapeHtml(api.name)}..." class="input-glass w-full rounded-xl px-3 py-1.5 text-xs" />
+            <input type="text" data-api-ep="${api.id}" value="${escapeHtml(saved.endpoint ?? api.endpoint)}" placeholder="Endpoint API resmi" class="input-glass w-full rounded-xl px-3 py-1.5 text-[11px] text-[#baffde]" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button data-save-api="${api.id}" class="btn-neon px-3 py-1.5 rounded-xl text-[11px]">Simpan</button>
+            <button data-test-api="${api.id}" class="btn-glass px-3 py-1.5 rounded-xl text-[11px] font-semibold">Tes Koneksi</button>
+            ${saved.key ? `<button data-clear-api="${api.id}" class="btn-glass px-2.5 py-1.5 rounded-xl text-[11px] text-rose-300 ml-auto">Hapus</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+
+      box.querySelectorAll('[data-save-api]').forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.dataset.saveApi;
+        const key = box.querySelector(`[data-api-key="${id}"]`).value.trim();
+        const endpoint = box.querySelector(`[data-api-ep="${id}"]`).value.trim();
+        if (!key) { showToast('Masukkan API Key terlebih dahulu'); return; }
+        state.apiKeys[id] = { key, endpoint, connected: false };
+        saveState();
+        renderApiManager();
+        updateApiStatusBadges();
+        showToast(`API Key ${id.toUpperCase()} disimpan lokal`);
+      }));
+
+      box.querySelectorAll('[data-clear-api]').forEach(btn => btn.addEventListener('click', () => {
+        delete state.apiKeys[btn.dataset.clearApi];
+        saveState();
+        renderApiManager();
+        updateApiStatusBadges();
+        showToast('API Key dihapus');
+      }));
+
+      box.querySelectorAll('[data-test-api]').forEach(btn => btn.addEventListener('click', async () => {
+        const id = btn.dataset.testApi;
+        const key = box.querySelector(`[data-api-key="${id}"]`).value.trim();
+        const endpoint = box.querySelector(`[data-api-ep="${id}"]`).value.trim();
+        if (!key) { showToast('Belum ada API Key untuk dites'); return; }
+        btn.textContent = 'Menguji...';
+        try {
+          if (id === 'gemini') {
+            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            state.apiKeys[id] = { key, endpoint, connected: true };
+            showToast('Gemini API Terhubung!');
+          } else {
+            // Honest check: commercial video/LLM endpoints often reject browser CORS preflight
+            state.apiKeys[id] = { key, endpoint, connected: false };
+            showToast(`Key ${id.toUpperCase()} tersimpan. Validasi live via proxy/server resmi.`);
+          }
+        } catch (err) {
+          state.apiKeys[id] = { key, endpoint, connected: false };
+          showToast(`Tes gagal: ${err.message}`);
+        }
+        saveState();
+        renderApiManager();
+        updateApiStatusBadges();
+      }));
+    }
+
+    function renderApiManager() {
+      renderApiList('llmApiList', AI_LLM_ENGINES, 'LLM');
+      renderApiList('videoApiList', AI_VIDEO_ENGINES, 'Video');
+      updateApiStatusBadges();
+    }
+
+    /* ------------------------------------------------------------
+       Helpers
+    ------------------------------------------------------------ */
+    function copyText(txt) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
+      } else { fallbackCopy(txt); }
+    }
+    function fallbackCopy(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function testVoice() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser tidak mendukung Text-to-Speech');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const v = VOICE_PRESETS.find(x => x.id === state.voiceId) || VOICE_PRESETS[0];
+      const u = new SpeechSynthesisUtterance(v.sample);
+      u.lang = v.lang; u.pitch = v.pitch; u.rate = v.rate;
+      window.speechSynthesis.speak(u);
+      showToast(`Memutar contoh suara: ${v.name.split('—')[0].trim()}`);
+    }
+
+    /* ------------------------------------------------------------
+       Event Bindings
+    ------------------------------------------------------------ */
+    function bindEvents() {
+      document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('headerApiStatusBtn').addEventListener('click', () => switchTab('api'));
+      document.getElementById('goToCharTabBtn').addEventListener('click', () => switchTab('characters'));
+      document.getElementById('openChatFromStudioBtn').addEventListener('click', () => switchTab('chat'));
+      document.getElementById('goApiFromChatBtn').addEventListener('click', () => switchTab('api'));
+
+      document.getElementById('modalOverlay').addEventListener('click', (e) => {
+        if (e.target.id === 'modalOverlay') closeModal();
+      });
+
+      document.querySelectorAll('.ratio-btn').forEach(b => b.addEventListener('click', () => {
+        state.ratio = b.dataset.ratio;
+        renderStudio(); saveState();
+      }));
+
+      document.getElementById('storyPromptInput').addEventListener('input', (e) => {
+        state.storyPrompt = e.target.value;
+        // Auto-match location from story idea keywords
+        const lower = state.storyPrompt.toLowerCase();
+        for (const loc of LOCATIONS) {
+          if (loc.keywords.some(k => lower.includes(k))) {
+            state.locationId = loc.id;
+            document.getElementById('bgLocationSelect').value = loc.id;
+            break;
+          }
+        }
+        renderStudio(); saveState();
+      });
+
+      document.getElementById('autoIdeaBtn').addEventListener('click', () => {
+        const samples = [
+          {
+            txt: 'Di kelas XI IPS, Bagas marah karena soal matematika susah. Ternyata Fikri membantu diam-diam sebelum pindah sekolah.',
+            loc: 'sekolah', chars: ['s1', 's2', 's3', 's5'], sub: 'MASA HARUS GUA TAMBAHIN SATU-SATU?'
+          },
+          {
+            txt: 'Di rumah Keluarga Blok, Arga, Kinan, Oji, Bu Endang, dan Pak Wawan voting siapa tokoh utama rumah ini!',
+            loc: 'rumah', chars: ['k1', 'k2', 'k3', 'k4', 'k5'], sub: 'YANG MASAK TIAP HARI SIAPA?'
+          },
+          {
+            txt: 'Di Toko Lim, Bagas dan Fikri belajar bareng sambil makan semangka sebelum ulangan matematika hari Senin.',
+            loc: 'warung', chars: ['s1', 's2', 's4'], sub: 'NTAR SORE, TOKO LIM!'
+          }
+        ];
+        const s = samples[Math.floor(Math.random() * samples.length)];
+        state.storyPrompt = s.txt; state.locationId = s.loc; state.selectedCharIds = s.chars; state.subSample = s.sub;
+        document.getElementById('storyPromptInput').value = s.txt;
+        document.getElementById('bgLocationSelect').value = s.loc;
+        document.getElementById('subSampleInput').value = s.sub;
+        renderStudio(); saveState();
+        showToast('Contoh cerita & karakter dimuat');
+      });
+
+      // Selects & toggles
+      const bindVal = (id, key, after) => {
+        document.getElementById(id).addEventListener('change', (e) => {
+          state[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+          if (after) after();
+          renderStudio(); saveState();
+        });
+      };
+      bindVal('bgLocationSelect', 'locationId');
+      bindVal('aiEngineSelect', 'aiEngineId');
+      bindVal('subtitleToggle', 'subtitleOn');
+      bindVal('subLangSelect', 'subLang');
+      bindVal('subPosSelect', 'subPos');
+      bindVal('subAnimSelect', 'subAnim');
+      bindVal('voicePresetSelect', 'voiceId');
+      bindVal('autoDialogueToggle', 'autoDialogue');
+      bindVal('lipSyncToggle', 'lipSync');
+      bindVal('durationSelect', 'duration');
+      bindVal('qualitySelect', 'quality');
+      bindVal('motionSelect', 'motion');
+      bindVal('expressionSelect', 'expression');
+      bindVal('vfxSelect', 'vfx');
+      bindVal('bgmSelect', 'bgm');
+      bindVal('transitionSelect', 'transition');
+      bindVal('chatProviderSelect', 'chatProvider', updateApiStatusBadges);
+
+      document.getElementById('subColorInput').addEventListener('input', (e) => {
+        state.subColor = e.target.value; renderStudio(); saveState();
+      });
+      document.getElementById('subColorPreset').addEventListener('change', (e) => {
+        state.subColor = e.target.value;
+        document.getElementById('subColorInput').value = e.target.value;
+        renderStudio(); saveState();
+      });
+      document.getElementById('subSizeRange').addEventListener('input', (e) => {
+        state.subSize = Number(e.target.value); renderStudio(); saveState();
+      });
+      document.getElementById('subSampleInput').addEventListener('input', (e) => {
+        state.subSample = e.target.value; renderStudio(); saveState();
+      });
+
+      document.getElementById('testVoiceBtn').addEventListener('click', testVoice);
+      document.getElementById('generateVideoBtn').addEventListener('click', handleGenerateVideo);
+
+      // Uploads
+      document.getElementById('refImageUpload').addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const badge = document.getElementById('refImageBadge');
+        badge.textContent = `Referensi: ${f.name}`;
+        badge.classList.remove('hidden');
+        showToast('Gambar referensi siap dipakai');
+      });
+
+      document.getElementById('audioUploadInput').addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const lbl = document.getElementById('uploadedAudioLabel');
+        lbl.textContent = `Audio terpasang: ${f.name}`;
+        lbl.classList.remove('hidden');
+        showToast('Audio kustom berhasil dimuat');
+      });
+
+      document.getElementById('customCharUpload').addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const newChar = {
+            id: 'cust_' + Date.now(),
+            name: f.name.replace(/\.[^/.]+$/, '').slice(0, 16) || 'Karakter Baru',
+            cat: 'Kustom',
+            desc: 'Karakter yang diunggah dari galeri HP.',
+            voice: 'male',
+            customImg: reader.result
+          };
+          state.characters.unshift(newChar);
+          state.selectedCharIds.push(newChar.id);
+          saveState();
+          renderCharacters();
+          renderStudio();
+          showToast('Karakter kustom ditambahkan & dipilih');
+        };
+        reader.readAsDataURL(f);
+      });
+
+      document.getElementById('galleryPhotoUpload').addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.gallery.unshift({
+            id: 'img_' + Date.now(),
+            type: 'photo',
+            title: f.name,
+            dataUrl: reader.result,
+            createdAt: new Date().toISOString()
+          });
+          saveState();
+          renderGallery();
+          showToast('Foto disimpan ke Galeri');
+        };
+        reader.readAsDataURL(f);
+      });
+
+      // Character Search & Clear
+      document.getElementById('charSearchInput').addEventListener('input', (e) => {
+        state.charSearch = e.target.value; renderCharacters();
+      });
+      document.getElementById('clearSelectedCharsBtn').addEventListener('click', () => {
+        state.selectedCharIds = []; renderCharacters(); renderStudio(); saveState();
+        showToast('Pilihan karakter dikosongkan');
+      });
+
+      // Chat
+      document.getElementById('chatSendBtn').addEventListener('click', () => sendChatMessage());
+      document.getElementById('chatInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
+      });
+      document.querySelectorAll('.quick-chat-btn').forEach(b => b.addEventListener('click', () => sendChatMessage(b.dataset.quickChat)));
+
+      // Reset
+      document.getElementById('quickResetBtn').addEventListener('click', () => {
+        openModal(`
+          <h3 class="text-base font-black">Reset Pengaturan Studio?</h3>
+          <p class="text-xs text-[#9ab8a7]">Karakter pilihan dan teks cerita akan direset ke awal. API Key dan Galeri tetap aman.</p>
+          <div class="flex gap-2 justify-end">
+            <button onclick="closeModal()" class="btn-glass px-4 py-2 rounded-xl text-xs">Batal</button>
+            <button id="confirmResetBtn" class="btn-neon px-4 py-2 rounded-xl text-xs">Reset</button>
+          </div>
+        `);
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          state.selectedCharIds = ['s1', 's2', 's3'];
+          state.locationId = 'sekolah';
+          state.storyPrompt = '';
+          state.subtitleOn = true;
+          document.getElementById('storyPromptInput').value = '';
+          document.getElementById('bgLocationSelect').value = 'sekolah';
+          document.getElementById('subtitleToggle').checked = true;
+          renderStudio(); saveState(); closeModal();
+          showToast('Studio direset');
+        });
+      });
+    }
+
+    // Boot
+    loadState();
+    initStaticDropdowns();
+    bindEvents();
+    renderStudio();
+    renderCharacters();
+    renderApiManager();
+  </script>
 </body>
 </html>
